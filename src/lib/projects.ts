@@ -69,6 +69,21 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    slug: "games",
+    name: "Capybara Game Labs",
+    // Its landing is its own site (app/games, games.capybaralabs.tech).
+    site: "https://games.capybaralabs.tech",
+    siteLabel: "games.capybaralabs.tech",
+    status: ["live"],
+    swatch: "#ff6b5b",
+    category: { en: "Games · Mobile", es: "Juegos · Móvil" },
+    tagline: { en: "Casual games for your phone", es: "Juegos casuales para el móvil" },
+    body: {
+      en: "Our games studio. First up is Lumen Rise, a match-three puzzle where you ignite lights and launch them to the surface. Out now on Android, iOS coming soon.",
+      es: "Nuestro estudio de juegos. El primero es Lumen Rise, un puzle de alinear tres en el que enciendes luces y las lanzas a la superficie. Ya en Android, iOS muy pronto.",
+    },
+  },
+  {
     slug: "hive",
     name: "HIVE",
     page: "/hive",

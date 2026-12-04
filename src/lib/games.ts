@@ -1,6 +1,6 @@
 // The games published under the Capybara Game Labs sub-brand
-// (games.capybaralabs.tech). Kept apart from lib/projects.ts on purpose: the
-// games live on their own, more playful landing, not next to the products.
+// (games.capybaralabs.tech), shown on its own playful landing. The sub-brand
+// itself is listed with the other products in lib/projects.ts.
 
 export type GameStatus = "coming-soon" | "live";
 

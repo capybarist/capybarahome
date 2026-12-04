@@ -5,6 +5,8 @@
 // - HIVE: capybarist/hive docs/assets/HiveLogo.png (hexagons cropped)
 // - Reagent Lab: capybarist/reagentlab apps/web/src/app/layout.tsx (Flask)
 // - Coupley: capybarist/coupley src/app/icon.svg (two hearts; also public/coupley/icon.svg)
+// - Capybara Game Labs: components/GamesMark.tsx (the sub-brand's own tile)
+import { GamesMark } from "@/components/GamesMark";
 
 export function AcquisMark({ className }: { className?: string }) {
   return (
@@ -67,6 +69,8 @@ export function ProductTile({ slug, className = "w-12 h-12 rounded-2xl" }: { slu
           </svg>
         </span>
       );
+    case "games":
+      return <span className={base} aria-hidden><GamesMark className="w-full h-full" /></span>;
     default:
       return <span className={`${base} bg-[var(--bg-muted)]`} aria-hidden />;
   }
