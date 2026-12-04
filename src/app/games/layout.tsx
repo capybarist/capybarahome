@@ -10,7 +10,7 @@ const silkscreen = Silkscreen({ subsets: ["latin"], weight: ["400"], variable: "
 
 export const metadata: Metadata = {
   title: { absolute: "Capybara Game Labs — Small games, big smiles" },
-  description: "Casual mobile games made by Capybara Labs. Lumen Rise is coming soon to the App Store and Google Play.",
+  description: "Casual mobile games made by Capybara Labs. Lumen Rise is out now on Google Play and coming soon to the App Store.",
   alternates: { canonical: GAMES_URL },
   icons: { icon: "/brand/capybara-games-mark.svg" },
   openGraph: {

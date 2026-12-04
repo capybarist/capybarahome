@@ -53,10 +53,9 @@ export const GAMES: Game[] = [
     video: { en: "/games/lumen-rise/trailer-en.mp4", es: "/games/lumen-rise/trailer-es.mp4" },
     poster: { en: "/games/lumen-rise/poster-en.jpg", es: "/games/lumen-rise/poster-es.jpg" },
     icon: "/games/lumen-rise/icon.png",
-    launch: { en: "Planned for December 2026", es: "Previsto para diciembre de 2026" },
-    // Not published yet. When live: Google Play
-    // https://play.google.com/store/apps/details?id=tech.capybaralabs.lumenrise
-    // and App Store https://apps.apple.com/app/id<APPLE_ID>.
+    launch: { en: "Out now on Android, iOS coming soon", es: "Ya en Android, iOS muy pronto" },
+    googlePlay: "https://play.google.com/store/apps/details?id=tech.capybaralabs.lumenrise",
+    // App Store not published yet. When live: https://apps.apple.com/app/id<APPLE_ID>.
     privacy: "https://www.capybaralabs.tech/lumen-rise/privacidad",
     support: "https://www.capybaralabs.tech/lumen-rise/soporte",
   },
