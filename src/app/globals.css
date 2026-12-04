@@ -229,3 +229,39 @@ html:has(.games-root), body:has(.games-root) { background-color: #170f36; }
 @media (prefers-reduced-motion: reduce) {
   .games-bob, .games-float, .games-orb, .games-wiggle-text, .games-aurora, .games-stars, .games-stars-2, .games-grid { animation: none; }
 }
+
+/* ── Coupley (coupley.capybaralabs.tech) ──────────────────────────────────────
+   The couples app's own look: soft pink paper, rose brand, deep plum ink,
+   Fraunces headings (loaded in app/coupley/layout.tsx). Light only, like the
+   store artwork. */
+.coupley-root {
+  --c-paper:  #fff7f8;
+  --c-blush:  #ffe4ec;
+  --c-rose:   #ea3d72;
+  --c-rose-2: #d3265d;
+  --c-rose-3: #b01b4c;
+  --c-ink:    #33121f;
+  --c-ink-2:  #7a4a5c;
+  --c-line:   #f6d3de;
+  color: var(--c-ink);
+  font-family: var(--font-coupley-text), var(--font-geist-sans), system-ui, sans-serif;
+}
+html:has(.coupley-root), body:has(.coupley-root) { background-color: var(--c-paper, #fff7f8); color-scheme: light; }
+.coupley-root ::selection { background: #ffc2d3; color: #33121f; }
+.coupley-bg {
+  background:
+    radial-gradient(60% 45% at 90% 0%, rgba(255,148,177,.45), transparent 70%),
+    radial-gradient(50% 40% at 0% 20%, rgba(255,224,232,.9), transparent 70%),
+    linear-gradient(180deg, #fff1f4 0%, var(--c-paper) 55%);
+}
+.font-coupley { font-family: var(--font-coupley-display), Georgia, serif; font-weight: 700; letter-spacing: -0.02em; }
+.coupley-strip { scrollbar-width: none; scroll-snap-type: x mandatory; }
+.coupley-strip::-webkit-scrollbar { display: none; }
+.coupley-strip > * { scroll-snap-align: center; }
+@keyframes coupley-beat { 0%,100% { transform: scale(1); } 12% { transform: scale(1.08); } 24% { transform: scale(1); } 36% { transform: scale(1.05); } }
+.coupley-beat { animation: coupley-beat 2.6s ease-in-out infinite; transform-origin: center; }
+@keyframes coupley-drift { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-12px) rotate(4deg); } }
+.coupley-drift { animation: coupley-drift 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .coupley-beat, .coupley-drift { animation: none; }
+}

@@ -4,6 +4,7 @@
 // - Tribu: capybarist/pawfy src/components/Logo.tsx (PawMark, + src/app/icon.svg tile)
 // - HIVE: capybarist/hive docs/assets/HiveLogo.png (hexagons cropped)
 // - Reagent Lab: capybarist/reagentlab apps/web/src/app/layout.tsx (Flask)
+// - Coupley: capybarist/coupley src/app/icon.svg (two hearts; also public/coupley/icon.svg)
 
 export function AcquisMark({ className }: { className?: string }) {
   return (
@@ -57,6 +58,15 @@ export function ProductTile({ slug, className = "w-12 h-12 rounded-2xl" }: { slu
       );
     case "reagentlab":
       return <span className={`${base} bg-[#faf8f3] border border-[var(--border)]`} aria-hidden><ReagentFlask className="w-[62%] h-[62%]" /></span>;
+    case "coupley":
+      return (
+        <span className={`${base} bg-[#fff0f4] border border-[var(--border)]`} aria-hidden>
+          <svg viewBox="0 0 64 64" className="w-[86%] h-[86%]">
+            <path d="M24 54C12 45 4 37 4 26.5 4 19 9.6 13 17 13c4.3 0 7.6 2 9.5 5 1.9-3 5.2-5 9.5-5 7.4 0 13 6 13 13.5C49 37 41 45 29 54l-2.5 1.8z" fill="#fb8fab" />
+            <path d="M38 56c-10-7.5-17-14.4-17-23.4C21 26 25.8 21 32 21c3.6 0 6.4 1.7 8 4.2 1.6-2.5 4.4-4.2 8-4.2 6.2 0 11 5 11 11.6 0 9-7 15.9-17 23.4l-2 1.5z" fill="#e5487a" />
+          </svg>
+        </span>
+      );
     default:
       return <span className={`${base} bg-[var(--bg-muted)]`} aria-hidden />;
   }
