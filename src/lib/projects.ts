@@ -2,7 +2,7 @@
 // header and the footer never drift apart. Only published projects belong
 // here: anything still under wraps stays out until it launches.
 
-export type ProjectStatus = "live" | "open-source" | "experiment";
+export type ProjectStatus = "live" | "open-source" | "experiment" | "coming-soon";
 
 export interface Project {
   slug: string;
@@ -54,6 +54,21 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    slug: "coupley",
+    name: "Coupley",
+    // Its landing is its own site (app/coupley, coupley.capybaralabs.tech).
+    site: "https://coupley.capybaralabs.tech",
+    siteLabel: "coupley.capybaralabs.tech",
+    status: ["coming-soon"],
+    swatch: "#d3265d",
+    category: { en: "Consumer · Couples app", es: "Consumo · App de pareja" },
+    tagline: { en: "Everything for the two of you", es: "Todo lo de la pareja, juntos" },
+    body: {
+      en: "A shared calendar, shopping list, chat, the kids' things and a journal in one private app for two. Coming soon to the App Store.",
+      es: "Calendario compartido, lista de la compra, chat, lo de los niños y un diario en una app privada para dos. Muy pronto en la App Store.",
+    },
+  },
+  {
     slug: "hive",
     name: "HIVE",
     page: "/hive",
@@ -89,6 +104,7 @@ export const STATUS_LABEL: Record<ProjectStatus, { en: string; es: string; dot: 
   live: { en: "Live", es: "En producción", dot: "bg-emerald-500" },
   "open-source": { en: "Open source", es: "Open source", dot: "bg-violet-500" },
   experiment: { en: "Experiment", es: "Experimento", dot: "bg-amber-500" },
+  "coming-soon": { en: "Coming soon", es: "Próximamente", dot: "bg-pink-500" },
 };
 
 /** Where a project card or link should send people: its page here, else its site. */
