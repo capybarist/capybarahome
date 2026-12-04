@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     return {
       beforeFiles: [
         { source: "/", has: [{ type: "host", value: "games.capybaralabs.tech" }], destination: "/games" },
+        // coupley.capybaralabs.tech is the Coupley landing (app/coupley).
+        { source: "/", has: [{ type: "host", value: "coupley.capybaralabs.tech" }], destination: "/coupley" },
       ],
       afterFiles: [],
       fallback: [],
