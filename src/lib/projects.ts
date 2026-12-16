@@ -79,8 +79,8 @@ export const PROJECTS: Project[] = [
     category: { en: "Games · Mobile", es: "Juegos · Móvil" },
     tagline: { en: "Casual games for your phone", es: "Juegos casuales para el móvil" },
     body: {
-      en: "Our games studio. First up is Lumen Rise, a match-three puzzle where you ignite lights and launch them to the surface. Out now on Android, iOS coming soon.",
-      es: "Nuestro estudio de juegos. El primero es Lumen Rise, un puzle de alinear tres en el que enciendes luces y las lanzas a la superficie. Ya en Android, iOS muy pronto.",
+      en: "Our games studio. First up is Lumen Rise, a match-three puzzle where you ignite lights and launch them to the surface. Out now on iOS and Android.",
+      es: "Nuestro estudio de juegos. El primero es Lumen Rise, un puzle de alinear tres en el que enciendes luces y las lanzas a la superficie. Ya en iOS y Android.",
     },
   },
   {
