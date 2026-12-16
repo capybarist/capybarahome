@@ -34,7 +34,7 @@ export const GAMES: Game[] = [
   {
     slug: "lumen-rise",
     name: "Lumen Rise",
-    status: "coming-soon",
+    status: "live",
     color: "#3ee8f2",
     color2: "#ffc94d",
     pitch: {
@@ -53,9 +53,8 @@ export const GAMES: Game[] = [
     video: { en: "/games/lumen-rise/trailer-en.mp4", es: "/games/lumen-rise/trailer-es.mp4" },
     poster: { en: "/games/lumen-rise/poster-en.jpg", es: "/games/lumen-rise/poster-es.jpg" },
     icon: "/games/lumen-rise/icon.png",
-    launch: { en: "Out now on Android, iOS coming soon", es: "Ya en Android, iOS muy pronto" },
     googlePlay: "https://play.google.com/store/apps/details?id=tech.capybaralabs.lumenrise",
-    // App Store not published yet. When live: https://apps.apple.com/app/id<APPLE_ID>.
+    appStore: "https://apps.apple.com/app/id6833409564",
     privacy: "https://www.capybaralabs.tech/lumen-rise/privacidad",
     support: "https://www.capybaralabs.tech/lumen-rise/soporte",
   },
