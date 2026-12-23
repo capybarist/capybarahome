@@ -19,6 +19,8 @@ export const metadata: Metadata = {
     description: "Custom software and applied AI for companies.",
     images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
+  // Shows Google that the site is ours (AdSense). No script and no cookies.
+  other: { "google-adsense-account": "ca-pub-3082907269035133" },
   twitter: { card: "summary_large_image", creator: "@capybaraitech" },
 };
 
