@@ -76,11 +76,11 @@ export const PROJECTS: Project[] = [
     siteLabel: "games.capybaralabs.tech",
     status: ["live"],
     swatch: "#ff6b5b",
-    category: { en: "Games · Mobile", es: "Juegos · Móvil" },
-    tagline: { en: "Casual games for your phone", es: "Juegos casuales para el móvil" },
+    category: { en: "Games · Mobile and web", es: "Juegos · Móvil y web" },
+    tagline: { en: "Casual games for phone and browser", es: "Juegos casuales para móvil y navegador" },
     body: {
-      en: "Our games studio. First up is Lumen Rise, a match-three puzzle where you ignite lights and launch them to the surface. Out now on iOS and Android.",
-      es: "Nuestro estudio de juegos. El primero es Lumen Rise, un puzle de alinear tres en el que enciendes luces y las lanzas a la superficie. Ya en iOS y Android.",
+      en: "Our games studio. Lumen Rise, a match-three puzzle of rising lights, is out on iOS and Android. Don't Wake Grumbo, a party game of silent dares, plays in your browser.",
+      es: "Nuestro estudio de juegos. Lumen Rise, un puzle de alinear tres con luces que suben, ya está en iOS y Android. No despiertes a Grumbo, un juego de retos en silencio, se juega en el navegador.",
     },
   },
   {

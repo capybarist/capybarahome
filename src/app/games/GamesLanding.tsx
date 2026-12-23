@@ -1,5 +1,5 @@
 "use client";
-import { ArrowLeft, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Play, Sparkles } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { GAMES, type Game } from "@/lib/games";
 import { GamesLockup } from "@/components/GamesMark";
@@ -10,7 +10,6 @@ const MAIN_SITE = "https://www.capybaralabs.tech";
 export function GamesLanding() {
   const { lang } = useI18n();
   const en = lang === "en";
-  const [featured, ...rest] = GAMES;
 
   return (
     <div id="top" className="games-bg flex-1 flex flex-col text-[var(--g-cream)]">
@@ -46,8 +45,8 @@ export function GamesLanding() {
           </h1>
           <p className="mt-6 mx-auto max-w-xl text-lg text-[var(--g-cream-2)] leading-relaxed">
             {en
-              ? "The games corner of Capybara Labs. Casual mobile games for a quick break, made with care and zero nonsense."
-              : "El rincón de juegos de Capybara Labs. Juegos móviles para echar un rato, hechos con mimo y sin complicaciones."}
+              ? "The games corner of Capybara Labs. Casual games for a quick break, made with care and zero nonsense."
+              : "El rincón de juegos de Capybara Labs. Juegos para echar un rato, hechos con mimo y sin complicaciones."}
           </p>
           <a href="#games"
             className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--g-sun)] text-[var(--g-night)] font-games text-lg px-7 py-3 shadow-[0_6px_0_#c9922a] hover:translate-y-[2px] hover:shadow-[0_4px_0_#c9922a] active:translate-y-[6px] active:shadow-none transition-all">
@@ -59,9 +58,8 @@ export function GamesLanding() {
 
       {/* ── Games ── */}
       <section id="games" className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 -mt-10 sm:-mt-16 pb-24 scroll-mt-6">
-        {featured && <FeaturedGame game={featured} en={en} />}
-        <div className="mt-8 grid gap-8 md:grid-cols-2">
-          {rest.map((g) => <GameCard key={g.slug} game={g} en={en} />)}
+        <div className="grid gap-8">
+          {GAMES.map((g, i) => <GameCard key={g.slug} game={g} en={en} flip={i % 2 === 1} />)}
           <MoreSoon en={en} />
         </div>
       </section>
@@ -84,24 +82,24 @@ export function GamesLanding() {
   );
 }
 
-// ── Featured game: big card with the trailer in a phone frame ─────────────────
-function FeaturedGame({ game, en }: { game: Game; en: boolean }) {
+// ── Game: big card with the trailer in a phone frame, on alternating sides ────
+function GameCard({ game, en, flip }: { game: Game; en: boolean; flip: boolean }) {
   const soon = game.status === "coming-soon";
   return (
-    <article className="games-card relative rounded-[2rem] p-6 sm:p-10 grid gap-10 md:grid-cols-[minmax(0,320px)_1fr] items-center"
+    <article className={`games-card relative rounded-[2rem] p-6 sm:p-10 grid gap-10 ${flip ? "md:grid-cols-[1fr_minmax(0,320px)]" : "md:grid-cols-[minmax(0,320px)_1fr]"} items-center`}
       style={{ "--c1": game.color, "--c2": game.color2 } as React.CSSProperties}>
-      <div className="flex justify-center">
+      <div className={`flex justify-center ${flip ? "md:order-last" : ""}`}>
         <PhoneVideo game={game} en={en} />
       </div>
       <div>
         <div className="flex flex-wrap items-center gap-3">
-          <span className="font-pixel text-xs tracking-[0.16em] text-[var(--g-cream-2)]">{en ? "FEATURED GAME" : "JUEGO DESTACADO"}</span>
+          <span className="font-pixel text-xs tracking-[0.16em] text-[var(--g-cream-2)]">{game.play ? (en ? "NEW · PLAY IT NOW" : "NUEVO · JUEGA YA") : (en ? "OUT NOW" : "YA DISPONIBLE")}</span>
           {soon && <SoonSticker en={en} />}
           {soon && game.launch && <span className="text-sm text-[var(--g-cream-2)]">{en ? game.launch.en : game.launch.es}</span>}
         </div>
         <div className="mt-4 flex items-center gap-4">
           {game.icon && <img src={game.icon} alt="" className="h-16 w-16 rounded-2xl shadow-lg" />}
-          <h2 className="font-games text-5xl sm:text-6xl leading-none" style={{ color: game.color }}>{game.name}</h2>
+          <h2 className="font-games text-4xl sm:text-6xl leading-none" style={{ color: game.color }}>{en ? game.name.en : game.name.es}</h2>
         </div>
         <p className="mt-4 font-games text-2xl text-white">{en ? game.pitch.en : game.pitch.es}</p>
         <p className="mt-3 text-[var(--g-cream-2)] leading-relaxed max-w-xl">{en ? game.body.en : game.body.es}</p>
@@ -110,6 +108,7 @@ function FeaturedGame({ game, en }: { game: Game; en: boolean }) {
             <span key={t.en} className="rounded-full bg-white/10 px-3 py-1 text-sm">{en ? t.en : t.es}</span>
           ))}
         </div>
+        {game.play && <PlayButton game={game} href={game.play} en={en} />}
         <StoreButtons game={game} en={en} />
         {(game.privacy || game.support) && (
           <p className="mt-6 flex gap-4 text-xs text-[var(--g-cream-3)]">
@@ -122,30 +121,9 @@ function FeaturedGame({ game, en }: { game: Game; en: boolean }) {
   );
 }
 
-// ── Regular game card (used once there is more than one game) ─────────────────
-function GameCard({ game, en }: { game: Game; en: boolean }) {
-  return (
-    <article className="games-card rounded-[2rem] p-6 flex flex-col gap-5"
-      style={{ "--c1": game.color, "--c2": game.color2 } as React.CSSProperties}>
-      <div className="aspect-video rounded-2xl overflow-hidden bg-black/30">
-        {game.video
-          ? <video key={en ? "en" : "es"} src={en ? game.video.en : game.video.es} poster={game.poster && (en ? game.poster.en : game.poster.es)} autoPlay muted loop playsInline preload="metadata" className="h-full w-full object-cover" />
-          : <LightPlaceholder color={game.color} />}
-      </div>
-      <div className="flex items-center gap-3">
-        <h3 className="font-games text-3xl" style={{ color: game.color }}>{game.name}</h3>
-        {game.status === "coming-soon" && <SoonSticker en={en} small />}
-      </div>
-      <p className="font-games text-xl text-white">{en ? game.pitch.en : game.pitch.es}</p>
-      <p className="text-[var(--g-cream-2)] leading-relaxed">{en ? game.body.en : game.body.es}</p>
-      <StoreButtons game={game} en={en} />
-    </article>
-  );
-}
-
 function MoreSoon({ en }: { en: boolean }) {
   return (
-    <div className="rounded-[2rem] border-2 border-dashed border-white/15 p-8 flex flex-col items-center justify-center text-center gap-3 min-h-56 md:col-span-2">
+    <div className="rounded-[2rem] border-2 border-dashed border-white/15 p-8 flex flex-col items-center justify-center text-center gap-3 min-h-56">
       <span className="text-4xl games-bob" aria-hidden>🎮</span>
       <p className="font-games text-2xl">{en ? "More games on the way" : "Más juegos en camino"}</p>
       <p className="text-[var(--g-cream-2)] max-w-md">
@@ -158,9 +136,9 @@ function MoreSoon({ en }: { en: boolean }) {
   );
 }
 
-function SoonSticker({ en, small }: { en: boolean; small?: boolean }) {
+function SoonSticker({ en }: { en: boolean }) {
   return (
-    <span className={`games-sticker inline-block -rotate-3 rounded-xl bg-[var(--g-coral)] text-white font-games uppercase tracking-wide shadow-[0_4px_0_#b84a32] ${small ? "text-xs px-2.5 py-1" : "text-sm px-3.5 py-1.5"}`}>
+    <span className="games-sticker inline-block -rotate-3 rounded-xl bg-[var(--g-coral)] text-white font-games uppercase tracking-wide shadow-[0_4px_0_#b84a32] text-sm px-3.5 py-1.5">
       {en ? "Coming soon" : "Próximamente"}
     </span>
   );
@@ -172,7 +150,7 @@ function PhoneVideo({ game, en }: { game: Game; en: boolean }) {
     <div className="games-tilt relative w-[240px] sm:w-[280px] rounded-[2.6rem] bg-[#0d0a1f] p-2.5 shadow-[0_30px_60px_-20px_rgba(0,0,0,.6),0_0_0_3px_rgba(255,255,255,.08)]">
       <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[2.1rem] bg-black">
         {game.video
-          ? <video key={en ? "en" : "es"} src={en ? game.video.en : game.video.es} poster={game.poster && (en ? game.poster.en : game.poster.es)} autoPlay muted loop playsInline preload="metadata" className="h-full w-full object-cover" aria-label={`${game.name} trailer`} />
+          ? <video key={en ? "en" : "es"} src={en ? game.video.en : game.video.es} poster={game.poster && (en ? game.poster.en : game.poster.es)} autoPlay muted loop playsInline preload="metadata" className="h-full w-full object-cover" aria-label={`${en ? game.name.en : game.name.es} trailer`} />
           : <LightPlaceholder color={game.color} label={en ? "Trailer coming soon" : "Tráiler muy pronto"} />}
       </div>
     </div>
@@ -198,10 +176,24 @@ function LightPlaceholder({ color, label }: { color: string; label?: string }) {
   );
 }
 
+// ── Main button of a game that runs in the browser ────────────────────────────
+function PlayButton({ game, href, en }: { game: Game; href: string; en: boolean }) {
+  return (
+    <div className="mt-7">
+      <a href={href}
+        className="inline-flex items-center gap-2.5 rounded-full bg-[var(--g-sun)] text-[var(--g-night)] font-games text-xl px-8 py-3.5 shadow-[0_6px_0_#c9922a] hover:translate-y-[2px] hover:shadow-[0_4px_0_#c9922a] active:translate-y-[6px] active:shadow-none transition-all">
+        <Play size={20} fill="currentColor" /> {en ? "Play now" : "Jugar ahora"}
+      </a>
+      {game.playNote && <p className="mt-4 max-w-md text-sm text-[var(--g-cream-2)]">{en ? game.playNote.en : game.playNote.es}</p>}
+    </div>
+  );
+}
+
 // ── Store buttons. Disabled ("coming soon") until the store URL exists. ───────
 // When the game is live, swap these for the official badge artwork from
 // Apple (developer.apple.com/app-store/marketing/guidelines) and Google Play.
 function StoreButtons({ game, en }: { game: Game; en: boolean }) {
+  const when = game.launch ? (en ? game.launch.en : game.launch.es) : (en ? "Soon" : "Pronto");
   const stores = [
     { key: "ios", href: game.appStore, top: en ? "Download on the" : "Descárgalo en el", name: "App Store", icon: <AppleIcon /> },
     { key: "android", href: game.googlePlay, top: en ? "Get it on" : "Disponible en", name: "Google Play", icon: <PlayIcon /> },
@@ -213,7 +205,7 @@ function StoreButtons({ game, en }: { game: Game; en: boolean }) {
           <>
             {s.icon}
             <span className="text-left leading-tight">
-              <span className="block text-[10px] opacity-80">{s.href ? s.top : (en ? "Soon on" : "Pronto en")}</span>
+              <span className="block text-[10px] opacity-80">{s.href ? s.top : `${when} ${en ? "on" : "en"}`}</span>
               <span className="block text-lg font-semibold -mt-0.5">{s.name}</span>
             </span>
           </>
@@ -221,7 +213,7 @@ function StoreButtons({ game, en }: { game: Game; en: boolean }) {
         const cls = "inline-flex items-center gap-2.5 rounded-xl bg-black text-white border border-white/25 pl-3 pr-4 py-2 min-w-[160px]";
         return s.href
           ? <a key={s.key} href={s.href} target="_blank" rel="noopener" className={`${cls} hover:-translate-y-0.5 hover:border-white/60 transition-all`}>{inner}</a>
-          : <span key={s.key} aria-disabled className={`${cls} opacity-55 cursor-not-allowed`} title={en ? "Coming soon" : "Próximamente"}>{inner}</span>;
+          : <span key={s.key} aria-disabled className={`${cls} opacity-55 cursor-not-allowed`} title={`${when} ${en ? "on" : "en"} ${s.name}`}>{inner}</span>;
       })}
     </div>
   );
