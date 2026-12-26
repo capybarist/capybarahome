@@ -77,23 +77,6 @@ const translations = {
     foot_projects: "Proyectos",
     foot_rights: "Todos los derechos reservados.",
 
-    // Try HIVE widget
-    try_title: "Prueba HIVE",
-    try_sub: "Demo en vivo conectada a la queen pública. Cada respuesta viene de fragmentos firmados criptográficamente por BEEs reales.",
-    try_placeholder: "Pregunta algo sobre ciencia, IA, investigación...",
-    try_btn: "Preguntar",
-    try_loading: "Buscando en HIVE...",
-    try_offline: "La queen pública no está disponible en este momento. Vuelve pronto o lanza tu propio BEE.",
-    try_no_config: "La queen pública aún no está configurada. Vuelve pronto — estamos desplegándola.",
-    try_no_results: "No se encontraron resultados en HIVE para esta consulta. ¿Quieres contribuir?",
-    try_verified: "✓ Verificado por HIVE",
-    try_llm_fallback: "⚠ Fuera de HIVE — conocimiento del LLM",
-    try_sources: "Fuentes",
-    try_stat_fragments: "fragmentos indexados",
-    try_stat_bees: "BEEs activos",
-    try_stat_topics: "tópicos cubiertos",
-    try_run_bee: "¿No encuentras lo que buscas? Contribuye lanzando un BEE →",
-
     // Section labels (hardcoded en componentes)
     section_services: "Servicios",
     section_process: "Proceso",
@@ -168,20 +151,6 @@ const translations = {
     hive_status_m9: "Interfaz de ajustes (constructor de manifest), topics públicos/privados con registro de descubrimiento, y autenticación por token en el API de la reina",
 
     // Forager live widget
-    hive_forager_eyebrow: "Forager en vivo",
-    hive_forager_title: "Lo que la abeja está recolectando ahora mismo",
-    hive_forager_sub: "Cada artículo de Wikipedia que indexa añade sus enlaces internos a una cola persistente. La abeja drena la cola indefinidamente, recolectando conocimiento como una abeja recolectora.",
-    hive_forager_updated: "Actualizado",
-    hive_forager_card_indexed: "Fragments indexados",
-    hive_forager_card_queue: "En cola",
-    hive_forager_card_visited: "Artículos visitados",
-    hive_forager_card_rate: "Ritmo (15s)",
-    hive_forager_recent_title: "Últimos artículos procesados",
-    hive_forager_recent_sub: "La abeja acaba de indexar todas las secciones verbatim de estos artículos.",
-    hive_forager_recent_empty: "La abeja aún no ha procesado ningún artículo.",
-    hive_forager_next_title: "Próximos en la cola",
-    hive_forager_next_sub: "Descubiertos como enlaces internos en artículos ya procesados. Se procesarán en los siguientes ciclos.",
-    hive_forager_next_empty: "Cola vacía. La abeja pasará a modo de seeding en el próximo ciclo.",
 
     hive_install_title: "Ejecuta un BEE",
     hive_install_desc: "Tu BEE arrancará, encontrará un área de conocimiento sin cubrir y comenzará a indexar. Sin configuración necesaria.",
@@ -401,23 +370,6 @@ const translations = {
     foot_projects: "Projects",
     foot_rights: "All rights reserved.",
 
-    // Try HIVE widget
-    try_title: "Try HIVE",
-    try_sub: "Live demo connected to the public queen. Every answer comes from cryptographically signed fragments by real BEEs.",
-    try_placeholder: "Ask anything about science, AI, research...",
-    try_btn: "Ask",
-    try_loading: "Searching HIVE...",
-    try_offline: "The public queen is not available right now. Come back soon or run your own BEE.",
-    try_no_config: "The public queen is not configured yet. Come back soon — we're deploying it.",
-    try_no_results: "No results found in HIVE for this query. Want to contribute?",
-    try_verified: "✓ Verified by HIVE",
-    try_llm_fallback: "⚠ Outside HIVE — LLM knowledge",
-    try_sources: "Sources",
-    try_stat_fragments: "fragments indexed",
-    try_stat_bees: "active BEEs",
-    try_stat_topics: "topics covered",
-    try_run_bee: "Not finding what you need? Contribute by running a BEE →",
-
     // Section labels
     section_services: "Services",
     section_process: "Process",
@@ -492,20 +444,6 @@ const translations = {
     hive_status_m9: "Settings UI (manifest builder), public/private topics with a discovery registry, and bearer-token auth on the queen API",
 
     // Forager live widget
-    hive_forager_eyebrow: "Forager live",
-    hive_forager_title: "What the bee is foraging right now",
-    hive_forager_sub: "Every Wikipedia article it indexes feeds its internal links into a persistent queue. The bee drains that queue indefinitely, foraging knowledge back to the hive.",
-    hive_forager_updated: "Updated",
-    hive_forager_card_indexed: "Indexed fragments",
-    hive_forager_card_queue: "Queued",
-    hive_forager_card_visited: "Articles visited",
-    hive_forager_card_rate: "Rate (15s)",
-    hive_forager_recent_title: "Recently processed",
-    hive_forager_recent_sub: "The bee just indexed every section of these articles verbatim.",
-    hive_forager_recent_empty: "No articles processed yet.",
-    hive_forager_next_title: "Next in queue",
-    hive_forager_next_sub: "Discovered as internal links in articles already processed. Will be fetched in upcoming cycles.",
-    hive_forager_next_empty: "Queue empty. The bee will enter seed mode on the next cycle.",
 
     hive_install_title: "Run a BEE",
     hive_install_desc: "Your BEE will start, find a knowledge area nobody is covering, and begin extracting. No configuration needed.",
