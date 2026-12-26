@@ -1,242 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import {
-  CheckCircle2, ArrowRight, Copy, Search, Loader2,
-  Shield, FileText, Globe, Network,
-  Users, Code2, Leaf, ExternalLink, Activity, Database, Clock,
+  CheckCircle2, ArrowRight, Copy, Shield, FileText, Globe,
+  Network, Users, Code2, Leaf, ExternalLink, Database,
   Lock, Cpu, Layers, Puzzle, GraduationCap, Building2,
 } from "lucide-react";
 
-
-// ── Types ─────────────────────────────────────────────────────────────────────
-interface Fragment {
-  id: string; title?: string; source: string; score: number;
-  confidence: number; doi?: string; text: string; node_id?: string; arxiv_id?: string;
-}
-interface QueryResult { answer?: string; mode?: string; fragments?: Fragment[]; has_hive_data?: boolean; }
-interface Stats { fragments?: number; bees?: number; topics?: number; last_indexed_at?: string | null; }
-interface CrawlState {
-  queue_size?: number;
-  visited_size?: number;
-  next_in_queue?: string[];
-  recent_visited?: string[];
-  source_peer?: string;
-  error?: string;
-}
-
-// ── Try HIVE widget ───────────────────────────────────────────────────────────
-// v0.7.7.6 — conversational. Keeps a thread of turns and sends prior turns as
-// `history` so the user can ask follow-ups organically instead of one-shot.
-interface Turn {
-  q: string;
-  answer?: string;
-  has_hive_data?: boolean;
-  fragments?: Fragment[];
-  error?: boolean;
-}
-
-function sourceUrl(f: Fragment): string | null {
-  if (f.arxiv_id) return `https://arxiv.org/abs/${f.arxiv_id}`;
-  const m = f.source?.match(/arXiv:(\S+)/i);
-  if (m) return `https://arxiv.org/abs/${m[1]}`;
-  if (f.doi) return `https://doi.org/${f.doi}`;
-  return null;
-}
-
-function renderMarkdown(s: string): string {
-  return s
-    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
-    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*(.+?)\*/g, "<em>$1</em>");
-}
-
-function TryHive() {
-  const { t, lang } = useI18n();
-  const [query, setQuery] = useState("");
-  const [turns, setTurns] = useState<Turn[]>([]);
-  const [stats, setStats] = useState<Stats | null>(null);
-  const [loading, setLoading] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const threadRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    fetch("/api/hive/stats", { signal: AbortSignal.timeout(4000) })
-      .then(r => r.ok ? r.json() : null)
-      .then(d => d && !d.error && setStats(d))
-      .catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    threadRef.current?.scrollTo({ top: threadRef.current.scrollHeight, behavior: "smooth" });
-  }, [turns, loading]);
-
-  const ask = async () => {
-    const q = query.trim();
-    if (!q || loading) return;
-    setQuery("");
-    setLoading(true);
-    // Flatten completed turns into role/content history (last 4 exchanges).
-    const history = turns
-      .flatMap(tn => tn.answer ? [{ role: "user", content: tn.q }, { role: "assistant", content: tn.answer }] : [])
-      .slice(-8);
-    const idx = turns.length;
-    setTurns(prev => [...prev, { q }]);
-    try {
-      const res = await fetch("/api/hive/query", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q, top_k: 8, use_llm: true, history }),
-        signal: AbortSignal.timeout(40_000),
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = (await res.json()) as QueryResult;
-      setTurns(prev => prev.map((tn, i) => i === idx
-        ? { ...tn, answer: data.answer ?? "", has_hive_data: data.has_hive_data, fragments: data.fragments }
-        : tn));
-    } catch {
-      setTurns(prev => prev.map((tn, i) => i === idx ? { ...tn, error: true } : tn));
-    } finally {
-      setLoading(false);
-      inputRef.current?.focus();
-    }
-  };
-
-  const hasThread = turns.length > 0;
-
-  return (
-    <div className="flex flex-col gap-6">
-      {/* Stats bar */}
-      {stats && (
-        <div className="flex flex-wrap gap-4 justify-center">
-          {[
-            { val: stats.fragments?.toLocaleString() ?? "—", label: t("try_stat_fragments") },
-            { val: stats.bees ?? "—", label: t("try_stat_bees") },
-            { val: stats.topics ?? "—", label: t("try_stat_topics") },
-          ].map(({ val, label }) => (
-            <div key={label} className="flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--bg)] border border-[var(--border)] text-sm">
-              <span className="font-bold text-[var(--text)]">{val}</span>
-              <span className="text-[var(--muted)]">{label}</span>
-            </div>
-          ))}
-          <div className="flex items-center gap-1.5 px-3 py-2 rounded-full text-xs text-green-600 bg-green-50 border border-green-200">
-            <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-            live
-          </div>
-        </div>
-      )}
-
-      {/* Conversation thread */}
-      {hasThread && (
-        <div ref={threadRef} className="flex flex-col gap-6 max-h-[65vh] overflow-y-auto pr-1 [scrollbar-gutter:stable]">
-          {turns.map((tn, i) => (
-            <div key={i} className="flex flex-col gap-3">
-              {/* User question */}
-              <div className="self-end max-w-[85%] rounded-2xl rounded-br-sm bg-[var(--accent)] text-white px-4 py-2.5 text-sm leading-relaxed">
-                {tn.q}
-              </div>
-
-              {/* Assistant turn: error / answer / pending */}
-              {tn.error ? (
-                <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">{t("try_offline")}</div>
-              ) : tn.answer !== undefined ? (
-                <div className="flex flex-col gap-3">
-                  <div className={`inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full w-fit ${
-                    tn.has_hive_data
-                      ? "bg-green-50 text-green-700 border border-green-200"
-                      : "bg-amber-50 text-amber-700 border border-amber-200"
-                  }`}>
-                    {tn.has_hive_data ? t("try_verified") : t("try_llm_fallback")}
-                  </div>
-                  {tn.answer && (
-                    <div className="rounded-xl border border-[var(--border)] bg-white p-6">
-                      <p className="text-sm text-[var(--text)] leading-relaxed whitespace-pre-wrap"
-                        dangerouslySetInnerHTML={{ __html: renderMarkdown(tn.answer) }} />
-                    </div>
-                  )}
-                  {(tn.fragments ?? []).length > 0 && (
-                    <div>
-                      <p className="text-xs font-bold uppercase tracking-widest text-[var(--muted)] mb-3">{t("try_sources")}</p>
-                      <div className="flex flex-col gap-2">
-                        {(tn.fragments ?? []).slice(0, 6).map(f => {
-                          const url = sourceUrl(f);
-                          return (
-                            <div key={f.id} className="flex items-start gap-3 p-3 rounded-lg border border-[var(--border)] bg-white text-sm">
-                              <CheckCircle2 size={14} className="text-green-500 mt-0.5 shrink-0" />
-                              <div className="flex-1 min-w-0">
-                                <p className="font-medium text-[var(--text)] truncate">{f.title ?? f.source}</p>
-                                <p className="text-xs text-[var(--muted)]">{f.source}</p>
-                              </div>
-                              <div className="flex items-center gap-2 shrink-0">
-                                <span className="text-xs text-[var(--muted)]">{Math.round(f.score * 100)}%</span>
-                                {url && (
-                                  <a href={url} target="_blank" rel="noopener"
-                                    className="text-[var(--accent)] hover:text-[var(--accent-dark)] transition-colors">
-                                    <ExternalLink size={13} />
-                                  </a>
-                                )}
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
-                  {tn.has_hive_data === false && (
-                    <Link href="#run-bee"
-                      className="text-sm text-[var(--accent)] hover:underline inline-flex items-center gap-1">
-                      {t("try_run_bee")} <ArrowRight size={13} />
-                    </Link>
-                  )}
-                </div>
-              ) : (
-                <div className="flex items-center gap-2 text-sm text-[var(--muted)]">
-                  <Loader2 size={15} className="animate-spin" /> {t("try_loading")}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Input bar (persistent — ask + follow-up) */}
-      <div className="flex gap-2">
-        <div className="flex-1 flex items-center gap-3 rounded-xl border border-[var(--border)] bg-white px-4 focus-within:border-[var(--accent)] focus-within:shadow-[0_0_0_3px_rgba(139,92,246,.1)] transition-all">
-          <Search size={16} className="text-[var(--muted)] shrink-0" />
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={e => setQuery(e.target.value)}
-            onKeyDown={e => e.key === "Enter" && ask()}
-            placeholder={hasThread
-              ? (lang === "en" ? "Ask a follow-up…" : "Pregunta algo más…")
-              : t("try_placeholder")}
-            className="flex-1 py-3.5 text-sm outline-none bg-transparent text-[var(--text)] placeholder:text-[var(--muted)]"
-          />
-        </div>
-        <button
-          onClick={ask}
-          disabled={loading || !query.trim()}
-          className="flex items-center gap-2 rounded-xl bg-[var(--accent)] hover:bg-[var(--accent-dark)] disabled:opacity-40 text-white font-semibold text-sm px-5 py-3.5 transition-colors shrink-0"
-        >
-          {loading ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />}
-          {loading ? t("try_loading") : t("try_btn")}
-        </button>
-      </div>
-
-      {hasThread && (
-        <button
-          onClick={() => { setTurns([]); inputRef.current?.focus(); }}
-          className="self-center text-xs text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
-        >
-          {lang === "en" ? "Clear conversation" : "Limpiar conversación"}
-        </button>
-      )}
-    </div>
-  );
-}
 
 const techStack = [
   { name: "Hypercore", desc: "Append-only cryptographic log (same tech as Keet)", href: "https://github.com/holepunchto/hypercore" },
@@ -257,17 +28,6 @@ const installSteps = [
   { num: "2", label: "Docker", cmd: "git clone https://github.com/capybarist/hive && cd hive && docker compose up -d" },
   { num: "3", label: "From source", cmd: "git clone https://github.com/capybarist/hive && cd hive && bash hive.sh" },
 ];
-
-// ── Live production nodes ───────────────────────────────────────────────────
-// Real queen + bees running on the Hetzner box, under capybaralabs.tech
-// (A records at Hostinger + Caddy auto-TLS) — see ./Caddyfile in the HIVE
-// repo. The old *.178-105-140-134.sslip.io names still work. The Try-HIVE
-// widget and Forager widget read from these.
-const LIVE_NODES = {
-  queen: "https://hive.capybaralabs.tech/",
-  bee: "https://bee1.hive.capybaralabs.tech/",
-  bee2: "https://bee2.hive.capybaralabs.tech/",
-};
 
 // ── Technical deep-dive ─────────────────────────────────────────────────────
 // For readers who want the primitives. Bilingual; rendered by the deep-dive
@@ -397,233 +157,6 @@ function InstallStep({ num, label, cmd }: { num: string; label: string; cmd: str
   );
 }
 
-// ── Forager live widget ────────────────────────────────────────────────────────
-// Polls /api/hive/crawl every 15s to surface what the bee crawler is doing
-// right now: queue depth, what it has already visited, what it will fetch next.
-// "3 min ago" / "hace 3 min" for the queen's last_indexed_at (HIVE ≥ 1.4.1).
-function timeAgo(iso: string | null | undefined, lang: string): string | null {
-  if (!iso) return null;
-  const min = Math.round((Date.now() - new Date(iso).getTime()) / 60_000);
-  if (Number.isNaN(min) || min < 0) return null;
-  const es = lang !== "en";
-  if (min < 1) return es ? "ahora mismo" : "just now";
-  if (min < 60) return es ? `hace ${min} min` : `${min} min ago`;
-  const h = Math.round(min / 60);
-  if (h < 48) return es ? `hace ${h} h` : `${h} h ago`;
-  const d = Math.round(h / 24);
-  return es ? `hace ${d} días` : `${d} days ago`;
-}
-
-function ForagerLive() {
-  const { t, lang } = useI18n();
-  const [state, setState] = useState<CrawlState | null>(null);
-  const [stats, setStats] = useState<Stats | null>(null);
-  const [version, setVersion] = useState<string | null>(null);
-  const [lastTick, setLastTick] = useState<number>(Date.now());
-  const [prevFragments, setPrevFragments] = useState<number | null>(null);
-  const [growthPerMin, setGrowthPerMin] = useState<number | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    const tick = async () => {
-      try {
-        const [cRes, sRes, stRes] = await Promise.all([
-          fetch("/api/hive/crawl", { cache: "no-store" }),
-          fetch("/api/hive/stats", { cache: "no-store" }),
-          fetch("/api/hive/status", { cache: "no-store" }),
-        ]);
-        if (cancelled) return;
-        if (cRes.ok) setState(await cRes.json());
-        if (stRes.ok) {
-          const st = await stRes.json() as { version?: string };
-          if (st.version) setVersion(st.version);
-        }
-        if (sRes.ok) {
-          const s = (await sRes.json()) as Stats;
-          if (prevFragments != null && s.fragments != null) {
-            const dt = (Date.now() - lastTick) / 1000 / 60; // minutes
-            if (dt > 0) {
-              const delta = s.fragments - prevFragments;
-              setGrowthPerMin(Math.round((delta / dt) * 10) / 10);
-            }
-          }
-          if (s.fragments != null) setPrevFragments(s.fragments);
-          setLastTick(Date.now());
-          setStats(s);
-        }
-      } catch {
-        /* ignore network errors — keep last good state */
-      }
-    };
-    void tick();
-    const id = setInterval(tick, 15_000);
-    return () => { cancelled = true; clearInterval(id); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  if (!state || state.error) return null;
-
-  return (
-    <section className="bg-[var(--bg)] border-b border-[var(--border)]">
-      <div className="mx-auto max-w-5xl px-6 py-12">
-        <div className="flex items-baseline justify-between mb-6 flex-wrap gap-2">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-2">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-violet-500 animate-pulse" />
-                {t("hive_forager_eyebrow")}
-              </span>
-            </p>
-            <h2 className="text-2xl font-black text-[var(--text)] tracking-tight">
-              {t("hive_forager_title")}
-              {version && (
-                <span
-                  className="ml-3 align-middle inline-block px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--muted)] font-mono"
-                  title="HIVE queen version"
-                >
-                  v{version}
-                </span>
-              )}
-            </h2>
-            <p className="text-xs text-[var(--muted)] mt-1">{t("hive_forager_sub")}</p>
-          </div>
-          <div className="text-xs text-[var(--muted)] font-mono text-right">
-            <div>{t("hive_forager_updated")}: {new Date(lastTick).toLocaleTimeString()}</div>
-            {timeAgo(stats?.last_indexed_at, lang) && (
-              <div className="inline-flex items-center gap-1.5 mt-1 text-emerald-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                {lang === "en" ? "Last fragment indexed" : "Último fragmento indexado"} {timeAgo(stats?.last_indexed_at, lang)}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Stat cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-          <StatCard
-            Icon={Database}
-            label={t("hive_forager_card_indexed")}
-            value={stats?.fragments?.toLocaleString() ?? "—"}
-            tone="violet"
-          />
-          <StatCard
-            Icon={Clock}
-            label={t("hive_forager_card_queue")}
-            value={(state.queue_size ?? 0).toLocaleString()}
-            tone="sky"
-          />
-          <StatCard
-            Icon={CheckCircle2}
-            label={t("hive_forager_card_visited")}
-            value={(state.visited_size ?? 0).toLocaleString()}
-            tone="green"
-          />
-          <StatCard
-            Icon={Activity}
-            label={t("hive_forager_card_rate")}
-            value={growthPerMin != null ? `${growthPerMin >= 0 ? "+" : ""}${growthPerMin}/min` : "—"}
-            tone="amber"
-          />
-        </div>
-
-        {/* Live lists */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <ArticleList
-            title={t("hive_forager_recent_title")}
-            subtitle={t("hive_forager_recent_sub")}
-            items={state.recent_visited ?? []}
-            empty={t("hive_forager_recent_empty")}
-            kind="visited"
-          />
-          <ArticleList
-            title={t("hive_forager_next_title")}
-            subtitle={t("hive_forager_next_sub")}
-            items={state.next_in_queue ?? []}
-            empty={t("hive_forager_next_empty")}
-            kind="queue"
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function StatCard({
-  Icon,
-  label,
-  value,
-  tone,
-}: {
-  Icon: typeof Database;
-  label: string;
-  value: string;
-  tone: "violet" | "sky" | "green" | "amber";
-}) {
-  const colors = {
-    violet: { bg: "bg-violet-50", text: "text-violet-700", icon: "text-violet-500" },
-    sky:    { bg: "bg-sky-50",    text: "text-sky-700",    icon: "text-sky-500"    },
-    green:  { bg: "bg-green-50",  text: "text-green-700",  icon: "text-green-500"  },
-    amber:  { bg: "bg-amber-50",  text: "text-amber-700",  icon: "text-amber-500"  },
-  }[tone];
-  return (
-    <div className={`rounded-xl border border-[var(--border)] ${colors.bg} p-4`}>
-      <div className="flex items-center gap-2 mb-2">
-        <Icon size={14} className={colors.icon} />
-        <span className="text-xs font-semibold uppercase tracking-wider text-[var(--muted)]">{label}</span>
-      </div>
-      <div className={`text-2xl font-black tabular-nums ${colors.text}`}>{value}</div>
-    </div>
-  );
-}
-
-function ArticleList({
-  title,
-  subtitle,
-  items,
-  empty,
-  kind,
-}: {
-  title: string;
-  subtitle: string;
-  items: string[];
-  empty: string;
-  kind: "visited" | "queue";
-}) {
-  return (
-    <div className="rounded-xl border border-[var(--border)] bg-white p-5">
-      <div className="mb-3">
-        <h3 className="text-sm font-bold text-[var(--text)]">{title}</h3>
-        <p className="text-xs text-[var(--muted)] mt-0.5">{subtitle}</p>
-      </div>
-      {items.length === 0 ? (
-        <p className="text-sm text-[var(--muted)] italic py-4">{empty}</p>
-      ) : (
-        <ul className="space-y-1.5">
-          {items.slice(0, 10).map((title, i) => {
-            const wikiUrl = `https://en.wikipedia.org/wiki/${encodeURIComponent(title.replace(/ /g, "_"))}`;
-            return (
-              <li key={`${kind}-${i}-${title}`} className="flex items-center gap-2 text-sm">
-                <span className="text-xs text-[var(--muted)] font-mono w-6 text-right shrink-0">
-                  {i + 1}
-                </span>
-                <a
-                  href={wikiUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[var(--text)] hover:text-[var(--accent)] truncate flex items-center gap-1.5 group"
-                >
-                  <span className="truncate">{title}</span>
-                  <ExternalLink size={11} className="text-[var(--muted)] opacity-0 group-hover:opacity-100 shrink-0" />
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
-  );
-}
-
 // Icon per use-case tag, by index 0–6.
 const USE_CASE_ICONS = [
   Globe, Lock, Building2, Layers, Puzzle, Cpu, GraduationCap,
@@ -670,90 +203,6 @@ export default function HivePage() {
               {t("hive_hero_cta_secondary")}
             </a>
           </div>
-        </div>
-      </section>
-
-      {/* ── Try HIVE widget ──────────────────────────────────────────────── */}
-      <section className="bg-[var(--bg-subtle)] border-b border-[var(--border)]">
-        <div className="mx-auto max-w-3xl px-6 py-16">
-          <div className="text-center mb-8">
-            <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-3">Live demo</p>
-            <h2 className="text-3xl font-black text-[var(--text)] tracking-tight mb-3">{t("try_title")}</h2>
-            <p className="text-[var(--muted)] max-w-xl mx-auto text-sm leading-relaxed">{t("try_sub")}</p>
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-muted)] px-3.5 py-1.5 text-xs text-[var(--muted)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              {lang === "en"
-                ? "Public demo · LanceDB queen + Wikipedia & RSS bees on Hetzner · token pre-loaded, zero setup. Wire it into Claude via MCP for verifiable citations in your IDE."
-                : "Demo pública · queen LanceDB + bees de Wikipedia y RSS en Hetzner · token pre-cargado, sin setup. Conéctala a Claude por MCP para citas verificables en tu IDE."}
-            </p>
-          </div>
-          <TryHive />
-        </div>
-      </section>
-
-      {/* ── Forager live status ───────────────────────────────────────────── */}
-      <ForagerLive />
-
-      {/* ── Live production nodes ─────────────────────────────────────────── */}
-      <section className="bg-[var(--bg-subtle)] border-b border-[var(--border)] py-16">
-        <div className="mx-auto max-w-5xl px-6">
-          <div className="text-center mb-8">
-            <p className="text-xs font-bold uppercase tracking-widest text-[var(--accent)] mb-3">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                {lang === "en" ? "Live nodes" : "Nodos en vivo"}
-              </span>
-            </p>
-            <h2 className="text-3xl font-black text-[var(--text)] tracking-tight mb-3">
-              {lang === "en" ? "A queen and a bee, running right now" : "Una reina y una abeja, ahora mismo"}
-            </h2>
-            <p className="text-[var(--muted)] max-w-xl mx-auto text-sm leading-relaxed">
-              {lang === "en"
-                ? "Not a canned demo — three real nodes in production. Open their dashboards and watch them work."
-                : "No es una demo enlatada — tres nodos reales en producción. Abre sus paneles y míralos trabajar."}
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {[
-              { Icon: Database, href: LIVE_NODES.queen, port: ":8090",
-                title: lang === "en" ? "Queen" : "Reina",
-                desc: lang === "en"
-                  ? "Replicates both bees' cores, indexes signed vectors into LanceDB, answers /api/query."
-                  : "Replica los cores de ambas abejas, indexa los vectores firmados en LanceDB, responde /api/query." },
-              { Icon: Activity, href: LIVE_NODES.bee, port: ":8080",
-                title: lang === "en" ? "Bee · Wikipedia" : "Abeja · Wikipedia",
-                desc: lang === "en"
-                  ? "Generalist BEE crawling Wikipedia (drift-ok policy). Embeds, signs and publishes fragments to its Hypercore."
-                  : "Abeja generalista crawleando Wikipedia (policy drift-ok). Embebe, firma y publica fragmentos en su Hypercore." },
-              { Icon: Activity, href: LIVE_NODES.bee2, port: ":8081",
-                title: lang === "en" ? "Bee · News (RSS)" : "Abeja · News (RSS)",
-                desc: lang === "en"
-                  ? "Specialist BEE on RSS feeds (BBC, Guardian, NPR, ArsTechnica), exclusive policy — different manifest, same protocol."
-                  : "Abeja especialista en feeds RSS (BBC, Guardian, NPR, ArsTechnica), policy exclusive — manifest distinto, mismo protocolo." },
-            ].map(({ Icon, href, port, title, desc }) => (
-              <a key={href} href={href} target="_blank" rel="noopener noreferrer"
-                className="group flex items-start gap-4 p-6 rounded-2xl border border-[var(--border)] bg-white card-hover">
-                <div className="w-11 h-11 rounded-xl bg-violet-50 flex items-center justify-center shrink-0">
-                  <Icon size={20} className="text-violet-600" />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2 mb-1">
-                    <h3 className="font-bold text-[var(--text)]">{title}</h3>
-                    <span className="text-[10px] font-mono text-[var(--muted)] border border-[var(--border)] rounded px-1.5 py-0.5">{port}</span>
-                  </div>
-                  <p className="text-sm text-[var(--muted)] leading-relaxed mb-2">{desc}</p>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] group-hover:gap-2 transition-all">
-                    {lang === "en" ? "Open dashboard" : "Abrir panel"} <ExternalLink size={12} />
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-          <p className="text-center text-xs text-[var(--muted)] mt-4">
-            {lang === "en"
-              ? "Served over HTTPS (Caddy auto-TLS). These are the same nodes the live demo above reads from."
-              : "Servidos sobre HTTPS (auto-TLS de Caddy). Son los mismos nodos que lee la demo de arriba."}
-          </p>
         </div>
       </section>
 
@@ -930,7 +379,7 @@ export default function HivePage() {
                 <pre className="rounded-lg bg-slate-950 text-slate-100 text-[11px] p-3 overflow-x-auto leading-relaxed"><code>{`claude mcp add hive -- \\
   npx -y @capybaralabs/hive-mcp`}</code></pre>
                 <p className="text-[11px] text-[var(--muted)] mt-2">
-                  {lang === "en" ? "Works out of the box against the live demo queen. Set HIVE_QUEEN_URL to use your own." : "Funciona sin configurar contra la queen de demo. Pon HIVE_QUEEN_URL para usar la tuya."}
+                  {lang === "en" ? "Connects to your local queen by default. Set HIVE_QUEEN_URL to use a remote one." : "Se conecta por defecto a tu queen local. Pon HIVE_QUEEN_URL para usar una remota."}
                 </p>
               </div>
               <div>
@@ -1048,7 +497,7 @@ export default function HivePage() {
               {(lang === "en" ? [
                 "v1.5 (2026-11): score-by-corroboration · identical texts deduped in /api/query",
                 "v1.4.1 (2026-11): live “last indexed” signal · query-only demo token",
-                "hive-mcp 0.2 (2026-11): zero-config against the live demo · hive_status tool",
+                "hive-mcp 0.3 (2026-12): connects to your local queen by default · hive_status tool",
                 "v1.4 (2026-10): verbatim chunking · meta filters on /api/query · rerank scores",
                 "v1.3 (2026-06): optional cross-encoder reranker",
                 "v1.2 (2026-06): filterable meta columns · contextualized embeddings",
@@ -1056,7 +505,7 @@ export default function HivePage() {
               ] : [
                 "v1.5 (2026-11): score por corroboración · textos idénticos deduplicados en /api/query",
                 "v1.4.1 (2026-11): señal en vivo de “último indexado” · token de demo solo para consultas",
-                "hive-mcp 0.2 (2026-11): sin configurar contra la demo en vivo · herramienta hive_status",
+                "hive-mcp 0.3 (2026-12): se conecta por defecto a tu queen local · herramienta hive_status",
                 "v1.4 (2026-10): chunking literal · filtros por meta en /api/query · scores de rerank",
                 "v1.3 (2026-06): reranker cross-encoder opcional",
                 "v1.2 (2026-06): columnas meta filtrables · embeddings contextualizados",
@@ -1075,14 +524,14 @@ export default function HivePage() {
                 "Multi-tenant API tokens + audit log",
                 "Selective replication · Bloom routing",
                 "One-click self-host (Umbrel / CasaOS)",
-                "Swarm visualizer on the live demo",
+                "Swarm visualizer on the queen dashboard",
                 "Streamable-HTTP transport for hive-mcp",
               ] : [
                 "Memoria personal → queen privada llave en mano + más fuentes (Gemini, Cursor)",
                 "Tokens API multi-tenant + audit log",
                 "Replicación selectiva · routing Bloom",
                 "Self-host one-click (Umbrel / CasaOS)",
-                "Visualizador del swarm en la demo en vivo",
+                "Visualizador del swarm en el panel de la queen",
                 "Transporte HTTP streamable para hive-mcp",
               ]).map(f => (
                 <span key={f} className="text-xs text-[var(--muted)] border border-[var(--border)] rounded-full px-3 py-1">{f}</span>

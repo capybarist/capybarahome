@@ -12,7 +12,7 @@ import { useI18n, type TranslationKey } from "@/lib/i18n";
 
 // Fetch via same-origin Next.js route handlers (server-side proxy to the bot).
 // Avoids mixed-content blocking that would otherwise hide our HTTP backend
-// behind the HTTPS site. Mirrors HIVE's approach (/api/hive/*).
+// behind the HTTPS site.
 const API_BASE = "/api/capy";
 const POLL_MS = 30_000;
 const STATUS_FRESH_S = 360; // 6 min — bot writes status every 5 min
