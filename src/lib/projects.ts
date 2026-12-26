@@ -54,6 +54,22 @@ export const PROJECTS: Project[] = [
     },
   },
   {
+    slug: "yokufy",
+    name: "Yokufy",
+    // No summary page on purpose: yokufy.com already explains the product, so
+    // the card goes straight there in a new tab.
+    site: "https://yokufy.com",
+    siteLabel: "yokufy.com",
+    status: ["live"],
+    swatch: "#5b2bff",
+    category: { en: "Consumer · Social network", es: "Consumo · Red social" },
+    tagline: { en: "The social network for people who serve", es: "La red social de quienes atienden" },
+    body: {
+      en: "Barbers, stylists, tattoo artists or guides collect their customers' recognition in a public portfolio. On the web and Google Play, and coming soon to the App Store.",
+      es: "Barberos, peluqueras, tatuadores o guías reúnen el reconocimiento de sus clientes en un portafolio público. En la web y en Google Play, y muy pronto en la App Store.",
+    },
+  },
+  {
     slug: "coupley",
     name: "Coupley",
     // Its landing is its own site (app/coupley, coupley.capybaralabs.tech).

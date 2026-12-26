@@ -2,6 +2,7 @@
 // same icon people see on each product:
 // - Acquis: capybarist/acquis packages/web/app/brandmark.tsx (+ public/icon.png tile)
 // - Tribu: capybarist/pawfy src/components/Logo.tsx (PawMark, + src/app/icon.svg tile)
+// - Yokufy: capybarist/tipify, the "Tres Yokus" icon (yokufy-icono.svg in the logo kit)
 // - HIVE: capybarist/hive docs/assets/HiveLogo.png (hexagons cropped)
 // - Reagent Lab: capybarist/reagentlab apps/web/src/app/layout.tsx (Flask)
 // - Coupley: capybarist/coupley src/app/icon.svg (two hearts; also public/coupley/icon.svg)
@@ -33,6 +34,17 @@ export function TribuPaw({ className, color = "#fff" }: { className?: string; co
   );
 }
 
+export function YokufyMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 100 100" className={className} aria-hidden>
+      <path d="M27 25 74 77M73 25 52 49" fill="none" stroke="#fff" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
+      <path fill="#A5F3FC" d="M50 10.5Q51.19 17.81 58.5 19Q51.19 20.19 50 27.5Q48.81 20.19 41.5 19Q48.81 17.81 50 10.5Z" />
+      <path fill="#FCD34D" d="M30 63.5Q30.91 69.09 36.5 70Q30.91 70.91 30 76.5Q29.09 70.91 23.5 70Q29.09 69.09 30 63.5Z" />
+      <path fill="#E2E4EC" d="M80 53Q80.7 57.3 85 58Q80.7 58.7 80 63Q79.3 58.7 75 58Q79.3 57.3 80 53Z" />
+    </svg>
+  );
+}
+
 export function ReagentFlask({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
@@ -51,6 +63,8 @@ export function ProductTile({ slug, className = "w-12 h-12 rounded-2xl" }: { slu
       return <span className={`${base} bg-[#070a12]`} aria-hidden><AcquisMark className="w-[72%] h-[72%]" /></span>;
     case "tribu":
       return <span className={`${base} bg-[#fb6220]`} aria-hidden><TribuPaw className="w-[70%] h-[70%]" /></span>;
+    case "yokufy":
+      return <span className={`${base} bg-[#5b2bff]`} aria-hidden><YokufyMark className="w-full h-full" /></span>;
     case "hive":
       return (
         <span className={`${base} bg-white border border-[var(--border)]`} aria-hidden>
