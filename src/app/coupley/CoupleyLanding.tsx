@@ -74,7 +74,7 @@ export function CoupleyLanding() {
       <section className="relative mx-auto w-full max-w-6xl px-4 sm:px-6 pt-6 pb-16 sm:pt-12 sm:pb-24 grid gap-12 md:grid-cols-[1.1fr_1fr] items-center">
         <FloatingHearts />
         <div className="relative">
-          <SoonPill en={en} />
+          <NowPill en={en} />
           <h1 className="font-coupley mt-5 text-5xl sm:text-6xl leading-[0.98]">
             {en ? <>Everything for<br /><span className="text-[var(--c-rose-2)]">the two of you.</span></>
                 : <>Todo lo de la pareja,<br /><span className="text-[var(--c-rose-2)]">juntos.</span></>}
@@ -86,7 +86,7 @@ export function CoupleyLanding() {
           </p>
           <StoreButtons en={en} />
           <p className="mt-4 text-sm text-[var(--c-ink-2)]">
-            {en ? "Free, no ads. iPhone first, Android soon after." : "Gratis y sin anuncios. Primero en iPhone, Android poco después."}
+            {en ? "Free, no ads. Out now on Android, coming soon to iPhone." : "Gratis y sin anuncios. Ya en Android, muy pronto en iPhone."}
           </p>
         </div>
         <div className="relative flex justify-center md:justify-end">
@@ -153,12 +153,12 @@ export function CoupleyLanding() {
           <span className="pointer-events-none absolute -left-10 -bottom-20 h-56 w-56 rounded-full bg-white/10" aria-hidden />
           <img src="/coupley/icon.svg" alt="" className="coupley-beat relative mx-auto h-20 w-20 rounded-[1.4rem] shadow-lg" />
           <h2 className="font-coupley relative mt-6 text-3xl sm:text-5xl">
-            {en ? "Coming very soon to the App Store" : "Muy pronto en la App Store"}
+            {en ? "Out now on Google Play" : "Ya en Google Play"}
           </h2>
           <p className="relative mt-4 mx-auto max-w-xl text-white/85 leading-relaxed">
             {en
-              ? "We're putting the final touches on it. Want us to let you know the day it's out? Drop us a line."
-              : "Le estamos dando los últimos retoques. ¿Quieres que te avisemos el día que salga? Escríbenos."}
+              ? "The iPhone version is coming very soon. Want us to let you know the day it's out? Drop us a line."
+              : "La versión para iPhone llega muy pronto. ¿Quieres que te avisemos el día que salga? Escríbenos."}
           </p>
           <div className="relative mt-7 flex flex-wrap justify-center gap-3">
             <StoreButtons en={en} onDark />
@@ -193,14 +193,14 @@ export function CoupleyLanding() {
   );
 }
 
-function SoonPill({ en }: { en: boolean }) {
+function NowPill({ en }: { en: boolean }) {
   return (
     <span className="inline-flex items-center gap-2 rounded-full bg-white/80 border border-[var(--c-line)] px-3.5 py-1.5 text-sm font-medium text-[var(--c-rose-3)]">
       <span className="relative flex h-2 w-2">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--c-rose)] opacity-60" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--c-rose)]" />
       </span>
-      {en ? "Coming soon to the App Store" : "Próximamente en la App Store"}
+      {en ? "Out now on Google Play" : "Ya en Google Play"}
     </span>
   );
 }
