@@ -74,13 +74,13 @@ export const PROJECTS: Project[] = [
     // Its landing is its own site (app/coupley, coupley.capybaralabs.tech).
     site: "https://coupley.capybaralabs.tech",
     siteLabel: "coupley.capybaralabs.tech",
-    status: ["coming-soon"],
+    status: ["live"],
     swatch: "#d3265d",
     category: { en: "Consumer · Couples app", es: "Consumo · App de pareja" },
     tagline: { en: "Everything for the two of you", es: "Todo lo de la pareja, juntos" },
     body: {
-      en: "A shared calendar, shopping list, chat, the kids' things and a journal in one private app for two. Coming soon to the App Store.",
-      es: "Calendario compartido, lista de la compra, chat, lo de los niños y un diario en una app privada para dos. Muy pronto en la App Store.",
+      en: "A shared calendar, shopping list, chat, the kids' things and a journal in one private app for two. On Google Play, and coming soon to the App Store.",
+      es: "Calendario compartido, lista de la compra, chat, lo de los niños y un diario en una app privada para dos. En Google Play, y muy pronto en la App Store.",
     },
   },
   {
