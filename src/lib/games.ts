@@ -24,7 +24,7 @@ export interface Game {
   play?: string;
   /** Small print under the play button. */
   playNote?: { en: string; es: string };
-  /** When the missing store versions arrive ("In January"). Without it, the store buttons say "soon". */
+  /** When the missing store versions arrive ("In January"). Without it, the store buttons say "soon", or are left out if the game has a web version. */
   launch?: { en: string; es: string };
   /** App icon (square PNG). */
   icon?: string;
@@ -36,6 +36,8 @@ export interface Game {
 
 // Where Don't Wake Grumbo is played (Vercel project monstruo-prototipo).
 const GRUMBO_URL = "https://grumbo.capybaralabs.tech";
+// Where Parlor is played (its own server, repo capybarist/parlor).
+const PARLOR_URL = "https://parlor.capybaralabs.tech";
 
 export const GAMES: Game[] = [
   {
@@ -66,6 +68,34 @@ export const GAMES: Game[] = [
       es: "Sin instalar nada. Usa el micrófono y la cámara, y los vídeos se quedan en tu dispositivo.",
     },
     launch: { en: "In January", es: "En enero" },
+  },
+  {
+    slug: "parlor",
+    name: { en: "Parlor", es: "Parlor" },
+    status: "live",
+    color: "#ffc928",
+    color2: "#ff4b3e",
+    pitch: {
+      en: "The game show in your living room",
+      es: "El concurso de vuestro salón",
+    },
+    body: {
+      en: "A hundred party games in one place: trivia, drawing, words, reflexes, board games, bluffing and even a murder to solve. Everyone plays from their own phone, and you can put the show on the TV. Short of people? Bots fill the empty seats.",
+      es: "Cien juegos de grupo en un mismo sitio: preguntas, dibujo, palabras, reflejos, tablero, faroles y hasta un crimen por resolver. Cada uno juega desde su móvil y, si queréis, el concurso se ve en la tele. ¿Falta gente? Los bots ocupan los asientos libres.",
+    },
+    tags: [
+      { en: "Party", es: "Fiesta" },
+      { en: "100 games", es: "100 juegos" },
+      { en: "Free, in your browser", es: "Gratis, en el navegador" },
+    ],
+    video: { en: "/games/parlor/trailer-en.mp4", es: "/games/parlor/trailer-es.mp4" },
+    poster: { en: "/games/parlor/poster-en.jpg", es: "/games/parlor/poster-es.jpg" },
+    icon: "/games/parlor/icon.png",
+    play: PARLOR_URL,
+    playNote: {
+      en: "Nothing to install and no account. Create a room and share the code, and the others join from their phones.",
+      es: "Sin instalar nada y sin cuenta. Crea una sala y comparte el código, y los demás entran desde su móvil.",
+    },
   },
   {
     slug: "lumen-rise",

@@ -79,8 +79,8 @@ export const PROJECTS: Project[] = [
     category: { en: "Games · Mobile and web", es: "Juegos · Móvil y web" },
     tagline: { en: "Casual games for phone and browser", es: "Juegos casuales para móvil y navegador" },
     body: {
-      en: "Our games studio. Lumen Rise, a match-three puzzle of rising lights, is out on iOS and Android. Don't Wake Grumbo, a party game of silent dares, plays in your browser.",
-      es: "Nuestro estudio de juegos. Lumen Rise, un puzle de alinear tres con luces que suben, ya está en iOS y Android. No despiertes a Grumbo, un juego de retos en silencio, se juega en el navegador.",
+      en: "Our games studio. Lumen Rise, a match-three puzzle of rising lights, is out on iOS and Android. Two party games play in your browser: Don't Wake Grumbo, with silent dares, and Parlor, with a hundred group games.",
+      es: "Nuestro estudio de juegos. Lumen Rise, un puzle de alinear tres con luces que suben, ya está en iOS y Android. En el navegador hay dos juegos para grupos: No despiertes a Grumbo, con retos en silencio, y Parlor, con cien juegos para jugar juntos.",
     },
   },
   {
