@@ -23,6 +23,14 @@ const nextConfig: NextConfig = {
       { source: "/acquis", destination: "https://acquislaw.com", permanent: true },
       { source: "/tribu", destination: "https://tribu.pet", permanent: true },
       { source: "/reagentlab", destination: "https://reagentlab.capybaralabs.tech", permanent: true },
+      // hive.capybaralabs.tech was the hosted Hive node, switched off in Dec 2026.
+      // Every path on that host now lands on the Hive page here.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "hive.capybaralabs.tech" }],
+        destination: "https://www.capybaralabs.tech/hive",
+        permanent: true,
+      },
     ];
   },
 };
