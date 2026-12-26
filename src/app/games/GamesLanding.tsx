@@ -85,6 +85,8 @@ export function GamesLanding() {
 // ── Game: big card with the trailer in a phone frame, on alternating sides ────
 function GameCard({ game, en, flip }: { game: Game; en: boolean; flip: boolean }) {
   const soon = game.status === "coming-soon";
+  // Played in the browser, with no store versions out or announced.
+  const webOnly = game.play && !game.appStore && !game.googlePlay && !game.launch;
   return (
     <article className={`games-card relative rounded-[2rem] p-6 sm:p-10 grid gap-10 ${flip ? "md:grid-cols-[1fr_minmax(0,320px)]" : "md:grid-cols-[minmax(0,320px)_1fr]"} items-center`}
       style={{ "--c1": game.color, "--c2": game.color2 } as React.CSSProperties}>
@@ -109,7 +111,7 @@ function GameCard({ game, en, flip }: { game: Game; en: boolean; flip: boolean }
           ))}
         </div>
         {game.play && <PlayButton game={game} href={game.play} en={en} />}
-        <StoreButtons game={game} en={en} />
+        {!webOnly && <StoreButtons game={game} en={en} />}
         {(game.privacy || game.support) && (
           <p className="mt-6 flex gap-4 text-xs text-[var(--g-cream-3)]">
             {game.support && <a href={game.support} className="hover:text-white underline-offset-4 hover:underline">{en ? "Support" : "Soporte"}</a>}
