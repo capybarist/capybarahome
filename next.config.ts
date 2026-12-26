@@ -17,7 +17,13 @@ const nextConfig: NextConfig = {
   },
   // The home page is now the services page, so the old /services URL lands there.
   async redirects() {
-    return [{ source: "/services", destination: "/#services", permanent: false }];
+    return [
+      { source: "/services", destination: "/#services", permanent: false },
+      // These products had a summary page here; now their own site is the only one.
+      { source: "/acquis", destination: "https://acquislaw.com", permanent: true },
+      { source: "/tribu", destination: "https://tribu.pet", permanent: true },
+      { source: "/reagentlab", destination: "https://reagentlab.capybaralabs.tech", permanent: true },
+    ];
   },
 };
 

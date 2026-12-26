@@ -7,7 +7,10 @@ export type ProjectStatus = "live" | "open-source" | "experiment" | "coming-soon
 export interface Project {
   slug: string;
   name: string;
-  /** Internal summary page on this site, if the project has one. */
+  /**
+   * Internal page on this site, only for a project with no site of its own
+   * (HIVE). The rest link straight to their site: a summary here goes stale.
+   */
   page?: string;
   /** The project's own site. */
   site: string;
@@ -26,7 +29,6 @@ export const PROJECTS: Project[] = [
   {
     slug: "acquis",
     name: "Acquis",
-    page: "/acquis",
     site: "https://acquislaw.com",
     siteLabel: "acquislaw.com",
     status: ["live"],
@@ -41,7 +43,6 @@ export const PROJECTS: Project[] = [
   {
     slug: "tribu",
     name: "Tribu",
-    page: "/tribu",
     site: "https://tribu.pet",
     siteLabel: "tribu.pet",
     status: ["live"],
@@ -56,8 +57,6 @@ export const PROJECTS: Project[] = [
   {
     slug: "yokufy",
     name: "Yokufy",
-    // No summary page on purpose: yokufy.com already explains the product, so
-    // the card goes straight there in a new tab.
     site: "https://yokufy.com",
     siteLabel: "yokufy.com",
     status: ["live"],
@@ -117,7 +116,6 @@ export const PROJECTS: Project[] = [
   {
     slug: "reagentlab",
     name: "Reagent Lab",
-    page: "/reagentlab",
     site: "https://reagentlab.capybaralabs.tech",
     siteLabel: "reagentlab.capybaralabs.tech",
     status: ["experiment", "open-source"],
