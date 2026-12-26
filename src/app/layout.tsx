@@ -10,7 +10,7 @@ const geistMono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono"
 
 export const metadata: Metadata = {
   title: { default: "Capybara Labs — Custom software & applied AI", template: "%s | Capybara Labs" },
-  description: "Custom software and applied AI for companies: AI automation, custom agents, software development and system integration. Makers of Acquis, Tribu, HIVE and Reagent Lab.",
+  description: "Custom software and applied AI for companies: AI automation, custom agents, software development and system integration. Makers of Acquis, Tribu, Yokufy, HIVE and Reagent Lab.",
   metadataBase: new URL("https://www.capybaralabs.tech"),
   openGraph: {
     type: "website",
