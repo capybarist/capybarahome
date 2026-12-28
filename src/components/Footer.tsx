@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
+import { NOTES_PATH } from "@/lib/notes";
 import { PROJECTS, projectHref } from "@/lib/projects";
 import { CapybaraMark } from "@/components/CapybaraMark";
 
@@ -39,6 +40,7 @@ export function Footer() {
             <p className="eyebrow !text-[#7d7465] mb-4">{en ? "Studio" : "Estudio"}</p>
             <div className="flex flex-col gap-2.5 text-sm">
               <Link href="/#services" className={linkCls}>{t("nav_services")}</Link>
+              <Link href={NOTES_PATH[lang]} className={linkCls}>{en ? "Notes" : "Notas"}</Link>
               <Link href="/#contact" className={linkCls}>{t("nav_contact")}</Link>
               <a href="https://github.com/capybarist" target="_blank" rel="noopener" className={linkCls}>GitHub</a>
               <a href="https://www.linkedin.com/company/capybara-labsllc" target="_blank" rel="noopener" className={linkCls}>LinkedIn</a>

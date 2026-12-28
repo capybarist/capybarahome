@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X, ChevronDown, ArrowUpRight, ArrowRight } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
+import { NOTES_PATH } from "@/lib/notes";
 import { PROJECTS, projectHref } from "@/lib/projects";
 import { ProjectMark, SmartLink } from "@/components/ProjectCard";
 import { CapybaraMark } from "@/components/CapybaraMark";
@@ -21,6 +22,7 @@ export function Header() {
   const navLinks: { label: string; href: string }[] = [
     { label: t("nav_services"), href: "/#services" },
     { label: en ? "How we work" : "Cómo trabajamos", href: "/#process" },
+    { label: en ? "Notes" : "Notas", href: NOTES_PATH[lang] },
     { label: t("nav_contact"), href: "/#contact" },
   ];
 
