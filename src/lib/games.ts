@@ -34,8 +34,8 @@ export interface Game {
   support?: string;
 }
 
-// Where Don't Wake Grumbo is played (Vercel project monstruo-prototipo).
-const GRUMBO_URL = "https://grumbo.capybaralabs.tech";
+// Don't Wake Grumbo's public address. It redirects to grumbo.capybaralabs.tech (Vercel project grumbo).
+const GRUMBO_URL = "https://playgrumbo.app";
 // Where Parlor is played (its own server, repo capybarist/parlor).
 const PARLOR_URL = "https://parlor.capybaralabs.tech";
 
@@ -68,6 +68,7 @@ export const GAMES: Game[] = [
       es: "Sin instalar nada. Usa el micrófono y la cámara, y los vídeos se quedan en tu dispositivo.",
     },
     launch: { en: "In January", es: "En enero" },
+    googlePlay: "https://play.google.com/store/apps/details?id=tech.capybaralabs.grumbo",
   },
   {
     slug: "parlor",
