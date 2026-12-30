@@ -1,4 +1,4 @@
-// "Notes": articles about how we make our games. Each one exists in English
+// "Notes": articles about how we make our products. Each one exists in English
 // (/notes/<slug>) and Spanish (/notas/<slug>), as real pages with their own
 // address, so search engines and readers without JavaScript get the full text.
 
@@ -17,9 +17,13 @@ export interface NoteText {
   sections: NoteSection[];
 }
 
+/** The product a note is about: what its closing button opens (components/Notes). */
+export type NoteProduct = "grumbo" | "parlor" | "lumen-rise" | "acquis";
+
 export interface Note {
   /** ISO date of publication. */
   date: string;
+  product: NoteProduct;
   en: NoteText;
   es: NoteText;
 }
@@ -31,9 +35,353 @@ export const noteHref = (note: Note, lang: NoteLang) => `${NOTES_PATH[lang]}/${n
 
 export const findNote = (lang: NoteLang, slug: string) => NOTES.find((n) => n[lang].slug === slug);
 
+/** Newest first. */
 export const NOTES: Note[] = [
   {
+    date: "2026-12-31",
+    product: "parlor",
+    en: {
+      slug: "the-impostor-should-know",
+      title: "The impostor should know it's them",
+      summary: "We rebuilt the hidden-role game in Parlor after getting its main rule wrong. What changed, and the small details that keep a secret in a room full of people.",
+      intro: [
+        "Parlor is a collection of party games played with phones. One of them, The Impostor, is an old idea: everybody at the table shares a secret word except one person, and the rest have to find out who it is.",
+        "Our first version had a twist we were fond of. The impostor got a word too, a very similar one, and nobody was told who had the odd one. If the table had sushi, one player had ceviche. It worked, but it was not the game people expected when they read the name. So we made it again.",
+      ],
+      sections: [
+        {
+          heading: "Bluffing needs a bluffer",
+          paragraphs: [
+            "When nobody knows they are the impostor, nobody lies. You describe your word honestly and find out at the end that you were the problem. It is a pleasant puzzle, but the tension of the game lives somewhere else: in a person who knows, smiles and makes something up.",
+            "In the new version the impostor sees no word at all, only the category. If the table has \"pizza\", the impostor knows it is food and nothing more. Everyone gives one clue in turn, and the impostor has to sound as if they knew. The old game is still there as a variant called Blind, and there is a harder one in which the impostor doesn't even see the category.",
+          ],
+        },
+        {
+          heading: "One last chance",
+          paragraphs: [
+            "Being caught used to be the end of the round. Now an impostor who is voted out gets twelve words from the category and one guess. If they pick the right one, they steal the round.",
+            "That single rule changes how everybody else plays. A clue that is too clear proves that you know the word, but it also hands the word to the impostor. A clue that is too vague protects the word and makes you look guilty. Good rounds happen in the space between the two.",
+            "The impostor is caught only if they get more votes than anybody else. A tie lets them go.",
+          ],
+        },
+        {
+          heading: "Hiding a card on a phone",
+          paragraphs: [
+            "A paper card has a back. A phone does not, and people play this sitting side by side on a sofa. So the secret stays face down until you tap it, and it turns itself over again after six seconds in case you forget.",
+            "It also takes up exactly the same space whatever it says. If the impostor's card were taller, or a different color, a glance from across the table would be enough. For the same reason, when you type a clue that contains your own word the game refuses it, but it never tells the impostor that they have just written the secret word by chance. That refusal would be the best clue of the night.",
+          ],
+        },
+        {
+          heading: "Four hundred words, in pairs",
+          paragraphs: [
+            "There are 400 words in twenty categories, each in Spanish and English. They are written two by two, because the Blind variant needs lookalikes: omelette and fried egg, paella and risotto. Finding a pair that is close but not too close takes longer than finding the words.",
+            "Each word also has three clues of its own. Those are for the bots, which fill the empty seats when you are short of people. When a bot is the impostor it has no word either, so it says something that would fit almost anything in the category, like \"tasty\". It is not a great liar. Then again, neither are most of our friends.",
+          ],
+        },
+      ],
+    },
+    es: {
+      slug: "el-impostor-tiene-que-saberlo",
+      title: "El impostor tiene que saber que lo es",
+      summary: "Rehicimos el juego de papeles secretos de Parlor porque nos habíamos equivocado en su regla principal. Qué cambió, y los detalles que guardan un secreto en una sala llena de gente.",
+      intro: [
+        "Parlor es una colección de juegos de grupo que se juegan con el móvil. Uno de ellos, El impostor, parte de una idea conocida: toda la mesa comparte una palabra secreta menos una persona, y los demás tienen que descubrir quién es.",
+        "Nuestra primera versión tenía un giro que nos gustaba. El impostor también recibía una palabra, muy parecida, y a nadie se le decía quién tenía la distinta. Si la mesa tenía sushi, alguien tenía ceviche. Funcionaba, pero no era el juego que la gente esperaba al leer el nombre. Así que lo hicimos de nuevo.",
+      ],
+      sections: [
+        {
+          heading: "Para que haya farol, alguien tiene que mentir",
+          paragraphs: [
+            "Si nadie sabe que es el impostor, nadie miente. Describes tu palabra con toda sinceridad y al final descubres que el problema eras tú. Es un acertijo agradable, pero la tensión de este juego está en otra parte: en una persona que lo sabe, sonríe e improvisa.",
+            "En la versión nueva el impostor no ve ninguna palabra, solo la categoría. Si la mesa tiene «pizza», sabe que es comida y nada más. Cada uno da una pista por turnos, y el impostor tiene que sonar como si lo supiera. El juego de antes sigue ahí, como una variante que se llama A ciegas, y hay otra más difícil en la que el impostor no ve ni la categoría.",
+          ],
+        },
+        {
+          heading: "Una última oportunidad",
+          paragraphs: [
+            "Antes, que te pillaran era el final de la ronda. Ahora, el impostor descubierto ve doce palabras de la categoría y puede elegir una. Si acierta, se queda con la ronda.",
+            "Esa regla cambia cómo juegan todos los demás. Una pista demasiado clara demuestra que conoces la palabra, pero también se la regala al impostor. Una demasiado vaga la protege y te hace parecer culpable. Las buenas rondas ocurren entre una cosa y la otra.",
+            "Al impostor solo se le pilla si tiene más votos que nadie. Con un empate, se libra.",
+          ],
+        },
+        {
+          heading: "Esconder una carta en un móvil",
+          paragraphs: [
+            "Una carta de papel tiene dorso. Un móvil no, y a esto se juega codo con codo en un sofá. Por eso el secreto está boca abajo hasta que lo tocas, y se vuelve a tapar solo a los seis segundos por si se te olvida.",
+            "Además ocupa exactamente lo mismo diga lo que diga. Si la carta del impostor fuera más alta, o de otro color, bastaría una mirada desde el otro lado de la mesa. Por la misma razón, si escribes una pista que contiene tu propia palabra el juego no la acepta, pero nunca avisa al impostor de que acaba de escribir la palabra secreta por casualidad. Ese aviso sería la mejor pista de la noche.",
+          ],
+        },
+        {
+          heading: "Cuatrocientas palabras, por parejas",
+          paragraphs: [
+            "Hay 400 palabras en veinte categorías, todas en español y en inglés. Están escritas de dos en dos, porque la variante A ciegas necesita parecidos: tortilla y huevo frito, paella y risotto. Encontrar una pareja cercana, pero no demasiado, cuesta más que encontrar las palabras.",
+            "Cada palabra lleva también tres pistas propias. Son para los bots, que ocupan los asientos libres cuando falta gente. Si a un bot le toca ser el impostor tampoco tiene palabra, así que dice algo que valdría para casi cualquier cosa de la categoría, como «rico». No miente muy bien. La mayoría de nuestros amigos tampoco.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    date: "2026-12-31",
+    product: "parlor",
+    en: {
+      slug: "a-tv-that-knows-nothing",
+      title: "A TV that knows nothing",
+      summary: "Parlor can put a game on the big screen while everybody plays on their phone. The rule that keeps the TV useful, optional and unable to spoil a secret.",
+      intro: [
+        "Parlor has a hundred party games, and you play all of them from your phone. If there is a television or a tablet nearby, you can open the room there too and the game becomes a show. Deciding what that screen may and may not do took us several attempts.",
+      ],
+      sections: [
+        {
+          heading: "The phone is the whole game",
+          paragraphs: [
+            "The tempting design is to split things: the question on the TV, the buttons on the phone. It looks great in a demo. It also means that a group in a park, on a train or in a kitchen cannot play, and we think most rooms will have no big screen at all.",
+            "So we settled on one rule for every game. The phone always shows everything you need, and it doesn't change when a TV joins. The TV shows the same thing, larger, for everybody. You can turn it on in the middle of the evening or switch it off, and nobody has to learn anything new.",
+          ],
+        },
+        {
+          heading: "A spectator with no seat",
+          paragraphs: [
+            "Many of our games have secrets: a hidden role, a hand of dice, a word only one team may see. The television hangs where everybody can see it, so it must never receive them.",
+            "Hiding a secret on the screen is not enough, because it would still have been sent. Instead, the server treats the TV as a guest without a seat. Each phone gets the view of its own player, and the TV gets the view of nobody: only what the whole table already knows. If something is secret, it does not reach the TV in the first place.",
+            "With a hundred games, that is easy to break by accident. So there is an automatic test that starts every one of them with several players, moves through its rounds and compares what the TV was told with what the players were told. If the TV has learned something that some player does not know, the test fails and names the game.",
+          ],
+        },
+        {
+          heading: "Choosing out of a hundred",
+          paragraphs: [
+            "The other problem of having many games is choosing. Our first lobby showed all of them as a wall of tiles, and it was overwhelming. Now there is one big button that draws a game, and a list with a search box for people who already know what they want.",
+            "The draw is not completely random. It only offers games that suit the number of people in the room, and it leaves two seats free, so a friend who arrives late can still join. Nothing comes up twice until everything else has had its turn. A few games are about knowing each other, so they never come up for somebody playing alone with bots. And the murder mystery is never drawn, because it is long and deserves to be chosen.",
+          ],
+        },
+        {
+          heading: "Everybody sees the same reel",
+          paragraphs: [
+            "The draw happens on the server, not on the phone of whoever pressed the button. That way every phone and the TV spin at once and stop on the same game. It is a small thing, but it turns a menu into a moment: people look up, complain about the result and ask for another one.",
+          ],
+        },
+      ],
+    },
+    es: {
+      slug: "una-tele-que-no-sabe-nada",
+      title: "Una tele que no sabe nada",
+      summary: "Parlor puede poner la partida en la pantalla grande mientras cada uno juega con su móvil. La regla que hace que la tele sea útil, opcional e incapaz de contar un secreto.",
+      intro: [
+        "Parlor tiene cien juegos de grupo, y todos se juegan desde el móvil. Si hay una tele o una tableta cerca, puedes abrir la sala también ahí y la partida se convierte en un concurso. Decidir qué puede hacer esa pantalla, y qué no, nos llevó varios intentos.",
+      ],
+      sections: [
+        {
+          heading: "El móvil es el juego entero",
+          paragraphs: [
+            "Lo tentador es repartir: la pregunta en la tele y los botones en el móvil. En una demostración queda muy bien. También significa que un grupo en un parque, en un tren o en una cocina no puede jugar, y creemos que la mayoría de las salas no tendrá pantalla grande.",
+            "Así que nos quedamos con una sola regla para todos los juegos. El móvil enseña siempre todo lo que necesitas y no cambia porque haya una tele. La tele enseña lo mismo, en grande, para todos. Puedes encenderla a mitad de la noche o apagarla, y nadie tiene que aprender nada nuevo.",
+          ],
+        },
+        {
+          heading: "Un espectador sin asiento",
+          paragraphs: [
+            "Muchos de nuestros juegos tienen secretos: un papel oculto, unos dados tapados, una palabra que solo puede ver un equipo. La tele está donde todos la ven, así que no debe recibirlos nunca.",
+            "Esconder el secreto en la pantalla no basta, porque ya se habría enviado. Lo que hace el servidor es tratar a la tele como a un invitado sin asiento. Cada móvil recibe lo que puede ver su jugador, y la tele recibe lo que puede ver nadie en particular: solo lo que ya sabe toda la mesa. Si algo es secreto, a la tele ni le llega.",
+            "Con cien juegos, eso es fácil de romper sin querer. Por eso hay una prueba automática que empieza cada uno con varios jugadores, avanza por sus rondas y compara lo que se le ha contado a la tele con lo que se les ha contado a ellos. Si la tele se ha enterado de algo que algún jugador no sabe, la prueba falla y dice en qué juego.",
+          ],
+        },
+        {
+          heading: "Elegir entre cien",
+          paragraphs: [
+            "El otro problema de tener muchos juegos es elegir. Nuestra primera sala los enseñaba todos en un muro de casillas, y abrumaba. Ahora hay un botón grande que sortea un juego, y una lista con buscador para quien ya sabe lo que quiere.",
+            "El sorteo no es del todo al azar. Solo ofrece juegos que encajan con la gente que hay en la sala, y deja dos asientos libres para que pueda entrar quien llegue tarde. Nada se repite hasta que ha salido todo lo demás. Algunos juegos van de conocerse, así que nunca le tocan a quien juega a solas con bots. Y el misterio del asesinato no sale nunca, porque es largo y merece que alguien lo elija.",
+          ],
+        },
+        {
+          heading: "Todos ven girar la misma ruleta",
+          paragraphs: [
+            "El sorteo se hace en el servidor, no en el móvil de quien pulsó el botón. Así todos los móviles y la tele giran a la vez y se paran en el mismo juego. Es poca cosa, pero convierte un menú en un momento: la gente levanta la vista, protesta por el resultado y pide otro.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    date: "2026-12-31",
+    product: "lumen-rise",
+    en: {
+      slug: "a-combo-you-can-trust",
+      title: "A combo you can trust",
+      summary: "Lumen Rise counts chains of matches. Counting them was easy. Making the number feel earned took us several versions.",
+      intro: [
+        "Lumen Rise is a puzzle about sending light to the surface of the sea. Glowing blocks, the lumens, sink and pile up in seven columns. Line up three of the same color and they ignite, lift off and carry everything on top of them. While that block is in the air you can make another match inside it, and it climbs higher.",
+        "Those matches in a row are a chain: x2, x3, x4. The number is large, and the points depend on it. For a while, players could not say why it went up. Neither, sometimes, could we.",
+      ],
+      sections: [
+        {
+          heading: "The number that climbed by itself",
+          paragraphs: [
+            "At first there was one chain for the whole board. Any match, in any column, added a link as long as it came soon enough after the last one. On a busy board that happens all the time, so the counter would drift up to x12 while you were looking somewhere else.",
+            "It was generous, and it meant nothing. If a number grows whatever you do, you stop reading it.",
+            "So every block now carries its own chain, painted next to it as it flies. A match in another column starts its own count. The large counter at the top shows the highest chain still in play, and you can always point to the block it belongs to.",
+          ],
+        },
+        {
+          heading: "Only what you did counts",
+          paragraphs: [
+            "The second question was which matches are yours. Lumens keep falling, so some lines form by accident. We let those launch, because it is fun, but they don't raise the chain.",
+            "To tell the two apart, the game remembers which lumens you moved in the last three seconds. That sounded reasonable until we noticed that a simple launch takes about three seconds to go up and come down. The block landed, matched again and was counted as a second move, thanks to the very lumens you had used to launch it. Now only what you move after take-off can raise a chain.",
+          ],
+        },
+        {
+          heading: "Time to think while things fall",
+          paragraphs: [
+            "A block that doesn't reach the surface falls back. If its light went out the moment it landed, there would be nothing to do except watch. Instead it stays lit for four seconds, with a ring that empties around each lumen. If you had left matching colors waiting below, or you slide one in just in time, it lights up again and continues the chain it had.",
+            "That is the move we like best, because you prepare it. While the block is in the air, a shadow marks where each lit lumen will land, and it glows if a partner of the same color is waiting there.",
+          ],
+        },
+        {
+          heading: "The same board for everybody",
+          paragraphs: [
+            "You can only drag a lumen up and down inside its column, never sideways. That limit is the whole puzzle: you work with whatever falls in each column. It also makes the controls simple enough for a thumb.",
+            "Every phone gets the same board size, even if a taller screen could show more rows, because otherwise the rankings would compare different games. In the daily challenge everybody receives the same lumens, and the permanent upgrades you have earned are switched off. And each color has its own symbol, so you don't need to tell the colors apart to play.",
+          ],
+        },
+      ],
+    },
+    es: {
+      slug: "una-cadena-de-la-que-fiarse",
+      title: "Una cadena de la que fiarse",
+      summary: "Lumen Rise cuenta cadenas de jugadas. Contarlas era fácil. Que el número parezca merecido nos costó varias versiones.",
+      intro: [
+        "Lumen Rise es un puzle que va de mandar luz a la superficie del mar. Unos bloques brillantes, los lúmenes, se hunden y se apilan en siete columnas. Si alineas tres del mismo color, se encienden, despegan y se llevan todo lo que tienen encima. Mientras ese bloque vuela puedes hacer otra línea dentro de él, y sube más.",
+        "Esas jugadas seguidas son una cadena: x2, x3, x4. El número sale en grande y de él dependen los puntos. Durante un tiempo, quien jugaba no sabía decir por qué subía. A veces, nosotros tampoco.",
+      ],
+      sections: [
+        {
+          heading: "El número que subía solo",
+          paragraphs: [
+            "Al principio había una sola cadena para todo el tablero. Cualquier línea, en cualquier columna, sumaba un eslabón si llegaba poco después de la anterior. En un tablero lleno eso pasa sin parar, así que el contador se iba hasta x12 mientras tú mirabas a otro lado.",
+            "Era generoso y no significaba nada. Si un número crece hagas lo que hagas, dejas de leerlo.",
+            "Por eso ahora cada bloque lleva su propia cadena, pintada a su lado mientras vuela. Una línea en otra columna empieza su propia cuenta. El contador grande de arriba enseña la cadena más alta que sigue en juego, y siempre puedes señalar de qué bloque es.",
+          ],
+        },
+        {
+          heading: "Solo cuenta lo que haces tú",
+          paragraphs: [
+            "La segunda pregunta era qué jugadas son tuyas. Los lúmenes no dejan de caer, así que algunas líneas se forman por casualidad. Esas las dejamos despegar, porque es divertido, pero no suben la cadena.",
+            "Para distinguirlas, el juego recuerda qué lúmenes has movido en los últimos tres segundos. Parecía razonable, hasta que vimos que un despegue sencillo tarda unos tres segundos en subir y bajar. El bloque se posaba, volvía a alinearse y contaba como otra jugada, gracias a los mismos lúmenes con los que lo habías lanzado. Ahora solo puede subir la cadena lo que mueves después del despegue.",
+          ],
+        },
+        {
+          heading: "Tiempo para pensar mientras cae",
+          paragraphs: [
+            "Un bloque que no llega a la superficie vuelve a caer. Si se apagara nada más posarse, solo quedaría mirar. En vez de eso sigue encendido cuatro segundos, con un aro que se vacía alrededor de cada lumen. Si habías dejado debajo colores iguales esperando, o colocas uno justo a tiempo, se enciende otra vez y sigue con la cadena que traía.",
+            "Es la jugada que más nos gusta, porque se prepara. Mientras el bloque está en el aire, una sombra marca dónde va a caer cada lumen encendido, y brilla si allí le espera uno de su color.",
+          ],
+        },
+        {
+          heading: "El mismo tablero para todo el mundo",
+          paragraphs: [
+            "Un lumen solo se arrastra arriba y abajo dentro de su columna, nunca hacia los lados. Ese límite es el puzle entero: te las arreglas con lo que cae en cada columna. Y hace que se pueda jugar con un pulgar.",
+            "El tablero mide lo mismo en todos los móviles, aunque en una pantalla más alta cupieran más filas, porque si no la clasificación compararía juegos distintos. En el reto del día todos reciben los mismos lúmenes, y las mejoras permanentes que hayas conseguido no cuentan. Y cada color tiene su propio símbolo, así que no hace falta distinguir los colores para jugar.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    date: "2026-12-31",
+    product: "acquis",
+    en: {
+      slug: "which-version-of-the-law",
+      title: "Which version of the law are you reading?",
+      summary: "One article of the EU's AI Act gives two different answers depending on the version you open. A real example, and how Acquis deals with it.",
+      intro: [
+        "Ask when the European AI Act starts to apply to high-risk systems and you will find two confident answers. Both were right at some point. Only one is right today.",
+        "Acquis is our tool for questions like this one. It gives an AI assistant the text of the law, with its exact citation, so that it doesn't have to remember it. This case shows why the text alone is not enough.",
+      ],
+      sections: [
+        {
+          heading: "The same article, twice",
+          paragraphs: [
+            "Article 113 of the AI Act, Regulation (EU) 2024/1689, sets the dates. The text published in 2024 says that the Regulation \"shall apply from 2 August 2026\", with a few exceptions. One of them leaves part of the high-risk rules, those of Article 6(1), for 2 August 2027.",
+            "The consolidated text of 27 July 2026 keeps that opening sentence and changes the exceptions. The main high-risk sections now apply from 2 December 2027 for the systems listed in Annex III, and from 2 August 2028 for those under Annex I.",
+            "Somebody reading the 2024 version would plan for a deadline that has moved by more than a year. And nothing on the page would look wrong: it is an official text, on an official website, with the right article number.",
+          ],
+        },
+        {
+          heading: "Why an assistant gets this wrong",
+          paragraphs: [
+            "A language model learns from what was written up to a certain day. For two years, most of what was written about these dates described the first version, so that is what a model tends to repeat. It isn't inventing anything. It is remembering a law that has been amended.",
+            "A web search helps, but only partly. The old articles are still online, and they are well written.",
+          ],
+        },
+        {
+          heading: "Keep both, and say which is which",
+          paragraphs: [
+            "Acquis doesn't delete the old version. It keeps each one with its dates and marks which is in force. If you ask without a date, you get the current text. If you ask what the article said on 1 January 2026, you get the one from then, which matters when you are reviewing a decision taken at that time.",
+            "Every answer carries the act, the article, the date of the consolidated version and a link to EUR-Lex, the official site. The link is there so that you don't have to believe us.",
+          ],
+        },
+        {
+          heading: "What a signature proves",
+          paragraphs: [
+            "Each fragment of law is signed when it enters our collection, and the signature can be checked later. We try to be precise about what that means. It proves that the text has not changed since we stored it. It does not prove that we read the original correctly. For that there are tests against the official files, and there is the link.",
+          ],
+        },
+        {
+          heading: "What it doesn't do",
+          paragraphs: [
+            "The collection covers fourteen acts of EU digital law, including the AI Act, the GDPR, NIS2 and DORA. Outside of them, the right answer is that the text is not there. It holds the English versions only. And it returns the law, not legal advice: deciding what it means for your company is still a job for a person.",
+          ],
+        },
+      ],
+    },
+    es: {
+      slug: "que-version-de-la-ley",
+      title: "¿Qué versión de la ley estás leyendo?",
+      summary: "Un artículo del Reglamento europeo de IA da dos respuestas distintas según la versión que abras. Un ejemplo real, y cómo lo resuelve Acquis.",
+      intro: [
+        "Pregunta cuándo empieza a aplicarse el Reglamento europeo de IA a los sistemas de alto riesgo y encontrarás dos respuestas muy seguras. Las dos fueron correctas en algún momento. Hoy solo lo es una.",
+        "Acquis es nuestra herramienta para preguntas como esta. Le da a un asistente de IA el texto de la ley, con su cita exacta, para que no tenga que recordarlo. Este caso enseña por qué el texto, por sí solo, no basta.",
+      ],
+      sections: [
+        {
+          heading: "El mismo artículo, dos veces",
+          paragraphs: [
+            "El artículo 113 del Reglamento de IA, el (UE) 2024/1689, fija las fechas. El texto publicado en 2024 dice que se aplica desde el 2 de agosto de 2026, con algunas excepciones. Una de ellas deja una parte de las reglas de alto riesgo, las del artículo 6, apartado 1, para el 2 de agosto de 2027.",
+            "El texto consolidado de 27 de julio de 2026 mantiene esa primera frase y cambia las excepciones. Las secciones principales sobre alto riesgo se aplican ahora desde el 2 de diciembre de 2027 a los sistemas del anexo III, y desde el 2 de agosto de 2028 a los del anexo I.",
+            "Quien lea la versión de 2024 se preparará para un plazo que se ha movido más de un año. Y nada en la página le parecerá raro: es un texto oficial, en una web oficial, con el número de artículo correcto.",
+          ],
+        },
+        {
+          heading: "Por qué un asistente se equivoca aquí",
+          paragraphs: [
+            "Un modelo de lenguaje aprende de lo que se había escrito hasta cierto día. Durante dos años, casi todo lo que se escribió sobre estas fechas describía la primera versión, así que eso es lo que un modelo tiende a repetir. No se inventa nada. Recuerda una ley que ya se ha modificado.",
+            "Buscar en internet ayuda, pero solo en parte. Los artículos antiguos siguen ahí, y están bien escritos.",
+          ],
+        },
+        {
+          heading: "Guardar las dos y decir cuál es cuál",
+          paragraphs: [
+            "Acquis no borra la versión antigua. Guarda cada una con sus fechas y marca cuál está en vigor. Si preguntas sin fecha, recibes el texto actual. Si preguntas qué decía el artículo el 1 de enero de 2026, recibes el de entonces, que es lo que hace falta para revisar una decisión tomada en aquel momento.",
+            "Cada respuesta lleva la norma, el artículo, la fecha de la versión consolidada y un enlace a EUR-Lex, la web oficial. El enlace está para que no tengas que creernos.",
+          ],
+        },
+        {
+          heading: "Qué demuestra una firma",
+          paragraphs: [
+            "Cada fragmento de ley se firma cuando entra en nuestra colección, y la firma se puede comprobar después. Procuramos ser precisos con lo que eso significa. Demuestra que el texto no ha cambiado desde que lo guardamos. No demuestra que leyéramos bien el original. Para eso están las pruebas contra los archivos oficiales, y está el enlace.",
+          ],
+        },
+        {
+          heading: "Lo que no hace",
+          paragraphs: [
+            "La colección cubre catorce normas de derecho digital de la UE, entre ellas el Reglamento de IA, el RGPD, la NIS2 y DORA. Fuera de ellas, la respuesta correcta es que el texto no está. Solo tiene las versiones en inglés. Y devuelve la ley, no asesoramiento legal: decidir qué significa para tu empresa sigue siendo trabajo de una persona.",
+          ],
+        },
+      ],
+    },
+  },
+  {
     date: "2026-12-28",
+    product: "grumbo",
     en: {
       slug: "teaching-a-game-to-listen",
       title: "Teaching a game to listen",
@@ -119,6 +467,7 @@ export const NOTES: Note[] = [
   },
   {
     date: "2026-12-28",
+    product: "grumbo",
     en: {
       slug: "four-monsters-four-ears",
       title: "Four monsters, four pairs of ears",
@@ -198,6 +547,7 @@ export const NOTES: Note[] = [
   },
   {
     date: "2026-12-28",
+    product: "grumbo",
     en: {
       slug: "recording-video-without-a-server",
       title: "Recording the scare without a server",
@@ -275,6 +625,7 @@ export const NOTES: Note[] = [
   },
   {
     date: "2026-12-28",
+    product: "grumbo",
     en: {
       slug: "when-your-microphone-hides-noise",
       title: "When your microphone hides the noise",

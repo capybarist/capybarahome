@@ -1,30 +1,48 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { NOTES, findNote, noteHref, NOTES_PATH, type Note, type NoteLang } from "@/lib/notes";
+import { NOTES, findNote, noteHref, NOTES_PATH, type Note, type NoteLang, type NoteProduct } from "@/lib/notes";
 
-const GRUMBO_URL = "https://playgrumbo.app";
+/** What the button at the end of a note opens, and the line under it. */
+const PRODUCTS: Record<NoteProduct, { url: string } & Record<NoteLang, { action: string; hint: string }>> = {
+  grumbo: {
+    url: "https://playgrumbo.app",
+    en: { action: "Play Don't Wake Grumbo", hint: "Free, in your browser. You need a microphone and somebody willing to look silly." },
+    es: { action: "Jugar a No despiertes a Grumbo", hint: "Gratis, en el navegador. Hace falta un micrófono y alguien con ganas de hacer el ridículo." },
+  },
+  parlor: {
+    url: "https://parlor.capybaralabs.tech",
+    en: { action: "Play Parlor", hint: "In your browser, with nothing to install. Twenty of its games, The Impostor included, are free." },
+    es: { action: "Jugar a Parlor", hint: "En el navegador, sin instalar nada. Veinte de sus juegos, El impostor incluido, son gratis." },
+  },
+  "lumen-rise": {
+    url: "/lumen-rise",
+    en: { action: "Get Lumen Rise", hint: "Free on the App Store and Google Play, with ads and optional purchases." },
+    es: { action: "Descargar Lumen Rise", hint: "Gratis en la App Store y en Google Play, con anuncios y compras opcionales." },
+  },
+  acquis: {
+    url: "https://acquislaw.com",
+    en: { action: "Try Acquis", hint: "On the web, and inside Claude, ChatGPT and VS Code." },
+    es: { action: "Probar Acquis", hint: "En la web, y dentro de Claude, ChatGPT y VS Code." },
+  },
+};
 
 const COPY = {
   en: {
     title: "Notes",
-    heading: "How we make our games",
-    lead: "What we learned building Don't Wake Grumbo, a party game that listens to you: what worked, what didn't and why.",
+    heading: "How we make our products",
+    lead: "What we learn building our games and tools: what worked, what didn't and why.",
     all: "All notes",
     more: "Keep reading",
-    play: "Play Don't Wake Grumbo",
-    playNote: "Free, in your browser. You need a microphone and somebody willing to look silly.",
     other: "Leer en español",
     locale: "en-US",
   },
   es: {
     title: "Notas",
-    heading: "Cómo hacemos nuestros juegos",
-    lead: "Lo que hemos aprendido haciendo No despiertes a Grumbo, un juego de fiesta que te escucha: qué funcionó, qué no y por qué.",
+    heading: "Cómo hacemos nuestros productos",
+    lead: "Lo que aprendemos haciendo nuestros juegos y herramientas: qué funcionó, qué no y por qué.",
     all: "Todas las notas",
     more: "Sigue leyendo",
-    play: "Jugar a No despiertes a Grumbo",
-    playNote: "Gratis, en el navegador. Hace falta un micrófono y alguien con ganas de hacer el ridículo.",
     other: "Read in English",
     locale: "es-ES",
   },
@@ -93,6 +111,7 @@ export function NoteArticle({ lang, slug }: { lang: NoteLang; slug: string }) {
   if (!note) notFound();
   const copy = COPY[lang];
   const text = note[lang];
+  const product = PRODUCTS[note.product];
   return (
     <article lang={lang} className="mx-auto max-w-2xl px-4 sm:px-6 py-16 md:py-24">
       <div className="flex items-center justify-between mb-8 text-sm text-[var(--muted)]">
@@ -113,8 +132,8 @@ export function NoteArticle({ lang, slug }: { lang: NoteLang; slug: string }) {
         ))}
       </div>
       <div className="mt-12 border-t border-[var(--border)] pt-8">
-        <a href={GRUMBO_URL} className="inline-flex rounded-full bg-[var(--ink)] text-[var(--bg)] font-medium text-sm px-6 py-3 hover:bg-[var(--plum)] transition-colors">{copy.play}</a>
-        <p className="mt-3 text-sm text-[var(--muted)]">{copy.playNote}</p>
+        <a href={product.url} className="inline-flex rounded-full bg-[var(--ink)] text-[var(--bg)] font-medium text-sm px-6 py-3 hover:bg-[var(--plum)] transition-colors">{product[lang].action}</a>
+        <p className="mt-3 text-sm text-[var(--muted)]">{product[lang].hint}</p>
       </div>
       <nav className="mt-12" aria-label={copy.more}>
         <p className="eyebrow mb-4">{copy.more}</p>
