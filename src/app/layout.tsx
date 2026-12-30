@@ -15,6 +15,9 @@ export const metadata: Metadata = {
   title: { default: "Capybara Labs — Custom software & applied AI", template: "%s | Capybara Labs" },
   description: "Custom software and applied AI for companies: AI automation, custom agents, software development and system integration. Makers of Acquis, Tribu, Yokufy, HIVE and Reagent Lab.",
   metadataBase: new URL("https://www.capybaralabs.tech"),
+  // Every page names its own address on www as the good one: the same site also
+  // answers at capylanding.vercel.app. "./" is the path of the page being served.
+  alternates: { canonical: "./" },
   openGraph: {
     type: "website",
     url: "https://www.capybaralabs.tech",
