@@ -71,9 +71,8 @@ export const PROJECTS: Project[] = [
   {
     slug: "coupley",
     name: "Coupley",
-    // Its landing is its own site (app/coupley, coupley.capybaralabs.tech).
-    site: "https://coupley.capybaralabs.tech",
-    siteLabel: "coupley.capybaralabs.tech",
+    site: "https://coupley.vercel.app",
+    siteLabel: "coupley.vercel.app",
     status: ["live"],
     swatch: "#d3265d",
     category: { en: "Consumer · Couples app", es: "Consumo · App de pareja" },
