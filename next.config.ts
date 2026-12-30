@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         has: [{ type: "host", value: "coupley.capybaralabs.tech" }],
-        destination: "https://coupley.vercel.app",
+        destination: "https://coupley.vercel.app/:path*",
         permanent: false,
       },
       // Paused products: their pages are in the git history, for if they come back.
