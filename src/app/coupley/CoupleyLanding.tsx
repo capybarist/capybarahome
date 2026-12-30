@@ -56,9 +56,9 @@ export function CoupleyLanding() {
       <header className="mx-auto w-full max-w-6xl px-4 sm:px-6 h-20 flex items-center justify-between">
         <a href="#top" className="inline-flex items-center gap-2.5" aria-label="Coupley">
           <img src="/coupley/icon.svg" alt="" className="h-10 w-10 rounded-xl shadow-sm" />
-          <span className="font-coupley text-2xl">Coupley</span>
+          <span className="font-coupley text-2xl max-[359px]:hidden">Coupley</span>
         </a>
-        <div className="flex items-center gap-2 text-sm">
+        <div className="flex items-center gap-3 text-sm">
           <div className="inline-flex rounded-full border border-[var(--c-line)] bg-white/70 p-0.5" role="group" aria-label={en ? "Language" : "Idioma"}>
             {(["es", "en"] as const).map((x) => (
               <button key={x} type="button" onClick={() => setLang(x)} aria-pressed={lang === x}
@@ -67,6 +67,10 @@ export function CoupleyLanding() {
               </button>
             ))}
           </div>
+          <a href={COUPLEY.signIn}
+            className="rounded-full bg-[var(--c-rose-2)] px-4 py-2 font-semibold text-white hover:bg-[var(--c-rose-3)] transition-colors">
+            {en ? "Sign in" : "Entrar"}
+          </a>
         </div>
       </header>
 

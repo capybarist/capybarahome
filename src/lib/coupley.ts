@@ -10,6 +10,7 @@ export const COUPLEY = {
   // iPhone not published yet. When live: https://apps.apple.com/app/id6842497678
   appStore: undefined as string | undefined,
   googlePlay: "https://play.google.com/store/apps/details?id=com.capybaralabs.coupley" as string | undefined,
+  signIn: `${COUPLEY_APP_URL}/login`,
   privacy: `${COUPLEY_APP_URL}/privacy`,
   terms: `${COUPLEY_APP_URL}/terms`,
   contact: "capy@capybaralabs.tech",
