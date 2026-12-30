@@ -5,7 +5,7 @@
 // - Yokufy: capybarist/tipify, the "Tres Yokus" icon (yokufy-icono.svg in the logo kit)
 // - HIVE: capybarist/hive docs/assets/HiveLogo.png (hexagons cropped)
 // - Reagent Lab: capybarist/reagentlab apps/web/src/app/layout.tsx (Flask)
-// - Coupley: capybarist/coupley src/app/icon.svg (two hearts; also public/coupley/icon.svg)
+// - Coupley: capybarist/coupley src/app/icon.svg (two hearts)
 // - Capybara Game Labs: components/GamesMark.tsx (the sub-brand's own tile)
 import { GamesMark } from "@/components/GamesMark";
 

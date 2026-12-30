@@ -9,8 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const notes = [NOTES_PATH.en, NOTES_PATH.es, ...NOTES.flatMap((n) => [noteHref(n, "en"), noteHref(n, "es")])];
   return [
     ...[...PAGES, ...projects, ...notes].map((path) => ({ url: `https://www.capybaralabs.tech${path}` })),
-    // Landings with their own address, served by this same project (next.config.ts).
+    // A landing with its own address, served by this same project (next.config.ts).
     { url: "https://games.capybaralabs.tech/" },
-    { url: "https://coupley.capybaralabs.tech/" },
   ];
 }
