@@ -86,17 +86,18 @@ export const GAMES: Game[] = [
     },
     tags: [
       { en: "Party", es: "Fiesta" },
-      { en: "100 games", es: "100 juegos" },
-      { en: "Free, in your browser", es: "Gratis, en el navegador" },
+      { en: "20 free games", es: "20 juegos gratis" },
+      { en: "In your browser", es: "En el navegador" },
     ],
     video: { en: "/games/parlor/trailer-en.mp4", es: "/games/parlor/trailer-es.mp4" },
     poster: { en: "/games/parlor/poster-en.jpg", es: "/games/parlor/poster-es.jpg" },
     icon: "/games/parlor/icon.png",
     play: PARLOR_URL,
     playNote: {
-      en: "Nothing to install and no account. Create a room and share the code, and the others join from their phones.",
-      es: "Sin instalar nada y sin cuenta. Crea una sala y comparte el código, y los demás entran desde su móvil.",
+      en: "Nothing to install. Create a room, share the code and play 20 games for free. A single payment by the host opens all 100, and guests never pay.",
+      es: "Sin instalar nada. Crea una sala, comparte el código y juega gratis a 20 juegos. Con un pago único del anfitrión se abren los 100, y los invitados nunca pagan.",
     },
+    privacy: `${PARLOR_URL}/privacy.html`,
   },
   {
     slug: "lumen-rise",
