@@ -3,17 +3,9 @@
 import Link from "next/link";
 import { useI18n } from "@/lib/i18n";
 import {
-  ArrowRight, Sparkles, Smartphone, GitBranch, Package,
+  ArrowRight, Sparkles, Smartphone, Package,
   Code2, Cpu, Layers, FileImage,
 } from "lucide-react";
-
-// Studio URL. In production we rely on a Vercel rewrite from
-// /pixel/studio/* → the pixel app deployment. For local dev override
-// with NEXT_PUBLIC_PIXEL_STUDIO_URL (e.g. the Codespace forwarded URL).
-const STUDIO_URL =
-  process.env.NEXT_PUBLIC_PIXEL_STUDIO_URL || "/pixel/studio";
-
-const GITHUB_URL = "https://github.com/capybarist/pixel";
 
 export default function PixelPage() {
   const { t } = useI18n();
@@ -36,22 +28,13 @@ export default function PixelPage() {
             {t("pixel_subhead")}
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a
-              href={STUDIO_URL}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--text)] hover:bg-[var(--brand)] px-7 py-3.5 text-sm font-semibold text-white transition-colors"
-            >
-              {t("pixel_cta_primary")} <ArrowRight size={15} />
-            </a>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-white px-7 py-3.5 text-sm font-semibold text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-            >
-              <GitBranch size={15} /> {t("pixel_cta_secondary")}
-            </a>
-          </div>
+          {/* The studio is not open to the public yet, so there is nothing to link to. */}
+          <Link
+            href="/#contact"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--text)] hover:bg-[var(--brand)] px-7 py-3.5 text-sm font-semibold text-white transition-colors"
+          >
+            {t("pixel_cta")} <ArrowRight size={15} />
+          </Link>
         </div>
       </section>
 
@@ -180,12 +163,12 @@ export default function PixelPage() {
             <span className="g-accent">{t("pixel_cta_final_title")}</span>
           </h2>
           <p className="text-[var(--muted)] mb-8">{t("pixel_cta_final_desc")}</p>
-          <a
-            href={STUDIO_URL}
+          <Link
+            href="/#contact"
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--text)] hover:bg-[var(--accent)] px-8 py-4 text-base font-semibold text-white transition-colors"
           >
-            {t("pixel_cta_final_btn")}
-          </a>
+            {t("pixel_cta")}
+          </Link>
         </div>
       </section>
     </main>

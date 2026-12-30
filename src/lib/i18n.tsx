@@ -248,12 +248,11 @@ const translations = {
     pixel_preview_stat3_desc: "Capacitor wrapper",
 
     // /pixel page
-    pixel_status_badge: "Fase 1 · Alpha pública",
+    pixel_status_badge: "En desarrollo",
     pixel_tagline: "Vibe-coded mobile games.",
     pixel_subhead:
       "Del prompt al APK. Describe un juego en lenguaje natural, juégalo en tu navegador y publícalo en las stores cuando esté listo. Sin Unity, sin Godot, sin curva de aprendizaje.",
-    pixel_cta_primary: "Abrir Studio",
-    pixel_cta_secondary: "Ver en GitHub",
+    pixel_cta: "Escríbenos",
 
     pixel_how_eyebrow: "Cómo funciona",
     pixel_how_title: "Tres pasos. Sin experiencia previa.",
@@ -282,9 +281,8 @@ const translations = {
     pixel_why_4_desc:
       "Sprites de Kenney.nl licenciados como dominio público. Sin riesgo legal cuando publiques.",
 
-    pixel_cta_final_title: "Construye tu primer juego.",
-    pixel_cta_final_desc: "Gratis durante la alpha. Sin tarjeta.",
-    pixel_cta_final_btn: "Abrir el studio →",
+    pixel_cta_final_title: "Todavía no está abierto.",
+    pixel_cta_final_desc: "Si quieres probarlo cuando abra, escríbenos.",
 
     pixel_phase_eyebrow: "Roadmap",
     pixel_phase_title: "Fases hasta las stores",
@@ -539,12 +537,11 @@ const translations = {
     pixel_preview_stat3: "APK / IPA",
     pixel_preview_stat3_desc: "Capacitor wrapper",
 
-    pixel_status_badge: "Phase 1 · Public alpha",
+    pixel_status_badge: "In development",
     pixel_tagline: "Vibe-coded mobile games.",
     pixel_subhead:
       "From prompt to APK. Describe a game in plain language, play it in your browser, and ship it to the stores when it's ready. No Unity, no Godot, no learning curve.",
-    pixel_cta_primary: "Open Studio",
-    pixel_cta_secondary: "View on GitHub",
+    pixel_cta: "Write to us",
 
     pixel_how_eyebrow: "How it works",
     pixel_how_title: "Three steps. No experience required.",
@@ -573,9 +570,8 @@ const translations = {
     pixel_why_4_desc:
       "Sprites from Kenney.nl licensed as public domain. Zero legal risk when you publish.",
 
-    pixel_cta_final_title: "Build your first game.",
-    pixel_cta_final_desc: "Free during alpha. No credit card.",
-    pixel_cta_final_btn: "Open the studio →",
+    pixel_cta_final_title: "Not open yet.",
+    pixel_cta_final_desc: "If you'd like to try it when it opens, write to us.",
 
     pixel_phase_eyebrow: "Roadmap",
     pixel_phase_title: "Phases to the stores",
