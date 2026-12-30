@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Fredoka, Silkscreen } from "next/font/google";
+import localFont from "next/font/local";
 import { GAMES_URL } from "@/lib/games";
 
 // Rounded display face: the games sub-brand is deliberately less serious
 // than the corporate site.
-const fredoka = Fredoka({ subsets: ["latin"], weight: ["500", "600", "700"], variable: "--font-fredoka" });
+const fredoka = localFont({ src: "./fonts/fredoka.woff2", variable: "--font-fredoka", weight: "500 700", display: "swap" });
 // Pixel face for small labels (the "GAME LABS" tag of the lockup, eyebrows).
-const silkscreen = Silkscreen({ subsets: ["latin"], weight: ["400"], variable: "--font-pixel" });
+const silkscreen = localFont({ src: "./fonts/silkscreen.woff2", variable: "--font-pixel", weight: "400", display: "swap" });
 
 export const metadata: Metadata = {
   title: { absolute: "Capybara Game Labs — Small games, big smiles" },
