@@ -17,8 +17,7 @@ export function Header() {
   const [productsOpen, setProductsOpen] = useState(false);
 
   // Home (/) is the studio and its services; the products live under the
-  // Products menu and /products. cAPY and pixel stay hidden until their alpha
-  // is demo-ready (pages still reachable by direct URL).
+  // Products menu and /products.
   const navLinks: { label: string; href: string }[] = [
     { label: t("nav_services"), href: "/#services" },
     { label: en ? "How we work" : "Cómo trabajamos", href: "/#process" },

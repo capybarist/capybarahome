@@ -30,6 +30,9 @@ const nextConfig: NextConfig = {
         destination: "https://coupley.vercel.app",
         permanent: false,
       },
+      // Paused products: their pages are in the git history, for if they come back.
+      { source: "/pixel", destination: "/products", permanent: false },
+      { source: "/capy", destination: "/products", permanent: false },
       // hive.capybaralabs.tech was the hosted Hive node, switched off in Dec 2026.
       // Every path on that host now lands on the Hive page here.
       {
