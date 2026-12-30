@@ -64,8 +64,8 @@ export const PROJECTS: Project[] = [
     category: { en: "Consumer · Social network", es: "Consumo · Red social" },
     tagline: { en: "The social network for people who serve", es: "La red social de quienes atienden" },
     body: {
-      en: "Barbers, stylists, tattoo artists or guides collect their customers' recognition in a public portfolio. On the web and Google Play, and coming soon to the App Store.",
-      es: "Barberos, peluqueras, tatuadores o guías reúnen el reconocimiento de sus clientes en un portafolio público. En la web y en Google Play, y muy pronto en la App Store.",
+      en: "Barbers, stylists, tattoo artists or guides collect their customers' recognition in a public portfolio. On the web, the App Store and Google Play.",
+      es: "Barberos, peluqueras, tatuadores o guías reúnen el reconocimiento de sus clientes en un portafolio público. En la web, en la App Store y en Google Play.",
     },
   },
   {
