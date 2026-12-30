@@ -25,6 +25,16 @@ const PRODUCTS: Record<NoteProduct, { url: string } & Record<NoteLang, { action:
     en: { action: "Try Acquis", hint: "On the web, and inside Claude, ChatGPT and VS Code." },
     es: { action: "Probar Acquis", hint: "En la web, y dentro de Claude, ChatGPT y VS Code." },
   },
+  yokufy: {
+    url: "https://yokufy.com",
+    en: { action: "See Yokufy", hint: "Free for professionals. On the web, the App Store and Google Play." },
+    es: { action: "Ver Yokufy", hint: "Gratis para los profesionales. En la web, en la App Store y en Google Play." },
+  },
+  reagentlab: {
+    url: "https://reagentlab.capybaralabs.tech",
+    en: { action: "Visit Reagent Lab", hint: "An open-source experiment. Anyone can read the rooms." },
+    es: { action: "Entrar en Reagent Lab", hint: "Un experimento de código abierto. Cualquiera puede leer las salas." },
+  },
 };
 
 const COPY = {
