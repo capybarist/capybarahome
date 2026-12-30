@@ -2,6 +2,7 @@
 import { ArrowLeft, ArrowUpRight, Play, Sparkles } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { GAMES, type Game } from "@/lib/games";
+import { NOTES_PATH } from "@/lib/notes";
 import { GamesLockup } from "@/components/GamesMark";
 import { CapybaraMark } from "@/components/CapybaraMark";
 
@@ -62,6 +63,12 @@ export function GamesLanding() {
           {GAMES.map((g, i) => <GameCard key={g.slug} game={g} en={en} flip={i % 2 === 1} />)}
           <MoreSoon en={en} />
         </div>
+        <p className="mt-10 text-center">
+          <a href={`${MAIN_SITE}${NOTES_PATH[lang]}`}
+            className="inline-flex items-center gap-1.5 text-[var(--g-cream-2)] underline underline-offset-4 decoration-white/30 hover:text-white transition-colors">
+            {en ? "Read how we make our games" : "Lee cómo hacemos nuestros juegos"} <ArrowUpRight size={16} />
+          </a>
+        </p>
       </section>
 
       {/* ── Footer ── */}

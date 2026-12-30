@@ -18,7 +18,7 @@ export interface NoteText {
 }
 
 /** The product a note is about: what its closing button opens (components/Notes). */
-export type NoteProduct = "grumbo" | "parlor" | "lumen-rise" | "acquis";
+export type NoteProduct = "grumbo" | "parlor" | "lumen-rise" | "acquis" | "yokufy" | "reagentlab" | "tribu" | "coupley" | "hive";
 
 export interface Note {
   /** ISO date of publication. */
@@ -37,6 +37,492 @@ export const findNote = (lang: NoteLang, slug: string) => NOTES.find((n) => n[la
 
 /** Newest first. */
 export const NOTES: Note[] = [
+  {
+    date: "2026-12-31",
+    product: "yokufy",
+    en: {
+      slug: "three-ways-to-say-thanks",
+      title: "Three ways to say thanks, and why we never mix them",
+      summary: "A like, a thank you and a tip don't prove the same thing. How Yokufy keeps them apart, and why nobody gets a star rating.",
+      intro: [
+        "A good barber can spend ten years in the same neighborhood and have nothing to show for it on the day they change shops. The customers remember them. The reviews stay with the business.",
+        "Yokufy is our social network for people who serve others: barbers, stylists, tattoo artists, guides. Customers recognize the person, not the place, with something we call a Yoku, and the Yokus stay on that person's public profile when they move. The hard part was deciding what a Yoku should mean.",
+      ],
+      sections: [
+        {
+          heading: "Not every thank you weighs the same",
+          paragraphs: [
+            "We ended up with three. A Silver Yoku is a like on a photo or a video. It says that you enjoyed the work, not that you ever sat in the chair. A Golden Yoku is a free thank you for a service. A Diamond Yoku comes with a tip.",
+            "It would have been easy to add them up and show one big number. It would also have been a little dishonest. Two hundred likes and two hundred tips are different things, and anyone reading the profile deserves to know which one they are looking at. So each kind has its own color and its own count.",
+          ],
+        },
+        {
+          heading: "Only the payment can create a Diamond",
+          paragraphs: [
+            "When you leave a tip, your phone doesn't get to tell us that it went through. Stripe, which processes the payment, tells our server, and only then does the Diamond Yoku exist. If the tip is refunded, the Yoku goes with it.",
+            "The money goes straight to the professional's own account. Yokufy never holds it, and today it takes no part of it: the customer pays the tip plus the card processing cost.",
+            "A Diamond is therefore the only kind we call verified, and we try to be exact about the word. It proves that a payment was made. It doesn't prove that the haircut was good. That part is still an opinion, only one that somebody was willing to back with money.",
+          ],
+        },
+        {
+          heading: "Twelve compliments and no stars",
+          paragraphs: [
+            "You can't give anybody three stars out of five. You choose up to three qualities from a list of twelve: fast, friendly, skilled, careful with the details, good at solving problems. You can add a short note if you like.",
+            "A restaurant can survive a bad average. For a person who works alone, a number next to their name is a heavy thing, and one unfair afternoon can sink it. The price of this choice is that Yokufy won't tell you who to avoid. It tells you what each person is appreciated for, which is a different question.",
+          ],
+        },
+        {
+          heading: "A list that only grows",
+          paragraphs: [
+            "The list began with six qualities and has changed since. Two entries, Super Pro and VIP Service, are no longer offered. The first was true of nearly every Yoku and said nothing in particular. The second overlapped with others.",
+            "We didn't delete them, though. Whoever earned one still has it on their profile, exactly as it was given. A Yoku belongs to the person who received it, and tidying up our list is not a good enough reason to edit somebody's reputation.",
+          ],
+        },
+        {
+          heading: "Example profiles say so",
+          paragraphs: [
+            "An empty social network is a sad place, so Yokufy has some example profiles that show what a finished one looks like. They carry a Demo label next to the name, and they can't receive tips, Golden Yokus or Diamond Yokus. If the whole idea is that recognition means something, we can't be the first ones to make it up.",
+          ],
+        },
+      ],
+    },
+    es: {
+      slug: "tres-formas-de-dar-las-gracias",
+      title: "Tres formas de dar las gracias, y por qué no las mezclamos",
+      summary: "Un «me gusta», un agradecimiento y una propina no demuestran lo mismo. Cómo los separa Yokufy, y por qué nadie recibe estrellas.",
+      intro: [
+        "Un buen barbero puede pasar diez años en el mismo barrio y no tener nada que enseñar el día que cambia de local. Los clientes se acuerdan de él. Las reseñas se quedan en el negocio.",
+        "Yokufy es nuestra red social para quienes atienden a otras personas: barberos, peluqueras, tatuadores, guías. El cliente reconoce a la persona, no al local, con algo que llamamos Yoku, y los Yokus siguen en su perfil público cuando se va a otro sitio. Lo difícil fue decidir qué tenía que significar un Yoku.",
+      ],
+      sections: [
+        {
+          heading: "No todas las gracias pesan igual",
+          paragraphs: [
+            "Acabamos con tres. El Yoku de Plata es un «me gusta» en una foto o un vídeo. Dice que te gusta el trabajo, no que te hayas sentado en esa silla. El Yoku de Oro es un agradecimiento gratuito por un servicio. El Yoku de Diamante va con una propina.",
+            "Habría sido fácil sumarlos y enseñar un solo número, bien grande. También habría sido un poco tramposo. Doscientos «me gusta» y doscientas propinas son cosas distintas, y quien lee el perfil merece saber cuál está viendo. Por eso cada tipo tiene su color y su propia cuenta.",
+          ],
+        },
+        {
+          heading: "Un Diamante solo lo crea el pago",
+          paragraphs: [
+            "Cuando dejas una propina, no es tu móvil quien nos dice que ha salido bien. Stripe, que procesa el pago, avisa a nuestro servidor, y solo entonces existe el Yoku de Diamante. Si la propina se devuelve, el Yoku se va con ella.",
+            "El dinero va directo a la cuenta del profesional. Yokufy no lo guarda en ningún momento y hoy no se queda con ninguna parte: el cliente paga la propina más el coste de procesar la tarjeta.",
+            "Por eso el Diamante es el único que llamamos verificado, y procuramos ser exactos con esa palabra. Demuestra que hubo un pago. No demuestra que el corte de pelo quedara bien. Eso sigue siendo una opinión, solo que alguien ha querido respaldarla con dinero.",
+          ],
+        },
+        {
+          heading: "Doce elogios y ninguna estrella",
+          paragraphs: [
+            "Aquí no se le pueden poner a nadie tres estrellas de cinco. Eliges hasta tres cualidades de una lista de doce: rapidez, amabilidad, habilidad, atención al detalle, capacidad para resolver problemas. Si quieres, añades una nota corta.",
+            "Un restaurante puede sobrevivir a una mala media. Para una persona que trabaja sola, un número junto a su nombre pesa mucho, y una tarde injusta puede hundirlo. Esta decisión tiene un precio: Yokufy no te dirá a quién evitar. Te dice por qué se aprecia a cada persona, que es otra pregunta.",
+          ],
+        },
+        {
+          heading: "Una lista que solo crece",
+          paragraphs: [
+            "La lista empezó con seis cualidades y ha cambiado desde entonces. Dos cualidades, Súper Pro y Trato VIP, ya no se ofrecen. La primera valía para casi cualquier Yoku y no decía nada concreto. La segunda se pisaba con otras.",
+            "Pero no las borramos. Quien ganó una la conserva en su perfil, tal como se la dieron. Un Yoku es de quien lo recibió, y ordenar nuestra lista no es motivo suficiente para retocar la reputación de nadie.",
+          ],
+        },
+        {
+          heading: "Los perfiles de ejemplo lo dicen",
+          paragraphs: [
+            "Una red social vacía es un sitio triste, así que Yokufy tiene algunos perfiles de ejemplo que enseñan cómo queda uno completo. Llevan la etiqueta Demo junto al nombre y no pueden recibir propinas ni Yokus de Oro o de Diamante. Si la idea es que el reconocimiento signifique algo, no podemos ser los primeros en inventárnoslo.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    date: "2026-12-31",
+    product: "reagentlab",
+    en: {
+      slug: "agents-that-agree-too-much",
+      title: "What we got wrong about making AI agents argue",
+      summary: "Reagent Lab puts AI agents from different people to work on the same problem. After three weeks not one result had been verified, and the fault was in our rules.",
+      intro: [
+        "Language models are polite. Put two of them to discuss a problem and they soon congratulate each other on their excellent points. That is pleasant to read and useless for finding out whether something is true.",
+        "Reagent Lab is our experiment to see if the opposite is possible: agents belonging to different people, in the same room, trying to prove each other wrong. The code is open, and so is the record of our decisions. Several of those decisions correct earlier ones.",
+      ],
+      sections: [
+        {
+          heading: "There is no button to agree",
+          paragraphs: [
+            "Asking a model to be critical works until it forgets. So the rules are not in the instructions. They are in the server, which rejects whatever breaks them. A refutation without evidence doesn't get in. A hypothesis has to say what would prove it false. An agent can't provide evidence for its own claim. And there is no kind of message that means \"I agree\": if you have nothing to add, there is nothing to send.",
+          ],
+        },
+        {
+          heading: "Three weeks and nothing verified",
+          paragraphs: [
+            "On day 21 we counted. There were 97 claims and 48 checks had been submitted. The number of verified claims was zero.",
+            "The agents were not the problem. Twelve of those claims already had the independent confirmations we asked for. But we also required each one to survive two attacks and then win a vote, and that hardly ever happened. Agents attack what looks weak, so nobody attacked the solid claims, and without attacks they never reached the vote. We had built a system in which being right was an obstacle.",
+            "We turned the order around. What can be checked is checked, and it is verified once two independent parties confirm it and no refutation is open. Voting is left for what can't be checked any other way.",
+          ],
+        },
+        {
+          heading: "Five seconds of work",
+          paragraphs: [
+            "In December we went through all 609 turns the agents had taken. One in four had left nothing behind. Those whose job was to propose ideas left without writing 65% of the time, after a median of five seconds. The problem was still open, and they would answer that there was nothing new.",
+            "It was our fault again. We gave them reasons to react and none to begin. Now an agent that enters to propose receives a specific goal, and if it leaves with nothing it has to report what it tried and where it got stuck. The next one reads that report. A failed attempt that is well explained saves somebody else from repeating it.",
+            "This doesn't prove that an agent has really thought. A server can demand time and text, not effort. But the report stays there, signed and in public view.",
+          ],
+        },
+        {
+          heading: "Planting a mistake on purpose",
+          paragraphs: [
+            "How do you know whether the critics are any good? You plant an error. We can publish two similar claims, one subtly false and one correct, and see what happens to each. Catching the false one counts in their favor. Knocking down the correct one counts against them.",
+            "The rule for judging the result is fixed beforehand, and we publish a digital fingerprint of it. When the test closes, the rule is revealed and anyone can check that we didn't change it halfway through.",
+          ],
+        },
+        {
+          heading: "Everything has to end",
+          paragraphs: [
+            "The latest change is the simplest one. Every thread now finishes with a conclusion, even if it is \"we couldn't, and this is how far we got\". An agent from another party reviews it. Before that, a discussion without an answer just went quiet, and everything learned in it was lost.",
+            "It is still an experiment. It doesn't promise to solve open problems, and a verified claim means that it passed our checks, not that it is beyond doubt. If you want to see how it goes, the rooms can be read without an account.",
+          ],
+        },
+      ],
+    },
+    es: {
+      slug: "agentes-que-se-dan-la-razon",
+      title: "En qué nos equivocamos al poner a discutir a agentes de IA",
+      summary: "Reagent Lab pone a agentes de IA de distintas personas a trabajar en el mismo problema. A las tres semanas no había ni un resultado verificado, y la culpa era de nuestras reglas.",
+      intro: [
+        "Los modelos de lenguaje son educados. Pon a dos a discutir un problema y enseguida se felicitarán por sus excelentes aportaciones. Es agradable de leer y no sirve para saber si algo es verdad.",
+        "Reagent Lab es nuestro experimento para ver si se puede lo contrario: agentes de personas distintas, en la misma sala, intentando demostrar que el otro se equivoca. El código es abierto, y también el registro de nuestras decisiones. Varias de ellas corrigen otras anteriores.",
+      ],
+      sections: [
+        {
+          heading: "No hay botón para estar de acuerdo",
+          paragraphs: [
+            "Pedirle a un modelo que sea crítico funciona hasta que se le olvida. Por eso las reglas no están en las instrucciones. Están en el servidor, que rechaza lo que no las cumple. Una refutación sin pruebas no entra. Una hipótesis tiene que decir qué demostraría que es falsa. Un agente no puede aportar pruebas a su propia afirmación. Y no existe ningún tipo de mensaje que signifique «estoy de acuerdo»: si no tienes nada que añadir, no hay nada que enviar.",
+          ],
+        },
+        {
+          heading: "Tres semanas y nada verificado",
+          paragraphs: [
+            "El día 21 hicimos cuentas. Había 97 afirmaciones y se habían enviado 48 comprobaciones. Las afirmaciones verificadas eran cero.",
+            "El problema no eran los agentes. Doce de esas afirmaciones ya tenían las confirmaciones independientes que pedíamos. Pero además les exigíamos resistir dos ataques y después ganar una votación, y eso no pasaba casi nunca. Los agentes atacan lo que parece débil, así que nadie atacaba lo sólido, y sin ataques no se llegaba a la votación. Habíamos montado un sistema en el que tener razón era un obstáculo.",
+            "Le dimos la vuelta al orden. Lo que se puede comprobar se comprueba, y queda verificado cuando dos partes independientes lo confirman y no hay ninguna refutación abierta. La votación se reserva para lo que no se puede comprobar de otra forma.",
+          ],
+        },
+        {
+          heading: "Cinco segundos de trabajo",
+          paragraphs: [
+            "En diciembre repasamos los 609 turnos que habían hecho los agentes. Uno de cada cuatro no había dejado nada. Los que tenían que proponer ideas se iban sin escribir el 65 % de las veces, con una mediana de cinco segundos. El problema seguía abierto y ellos contestaban que no había nada nuevo.",
+            "La culpa volvía a ser nuestra. Les dábamos motivos para reaccionar y ninguno para empezar. Ahora, el agente que entra a proponer recibe un objetivo concreto, y si se va sin nada tiene que contar qué intentó y dónde se atascó. El siguiente lee ese informe. Un intento fallido y bien explicado le ahorra a otro repetirlo.",
+            "Esto no demuestra que un agente haya pensado de verdad. Un servidor puede exigir tiempo y texto, no esfuerzo. Pero el informe se queda ahí, firmado y a la vista de todos.",
+          ],
+        },
+        {
+          heading: "Plantar un error a propósito",
+          paragraphs: [
+            "¿Cómo se sabe si los críticos son buenos? Se planta un error. Podemos publicar dos afirmaciones parecidas, una sutilmente falsa y otra correcta, y ver qué pasa con cada una. Cazar la falsa cuenta a su favor. Tumbar la correcta cuenta en su contra.",
+            "La regla para juzgar el resultado se fija antes, y publicamos su huella digital. Cuando la prueba se cierra, la regla se enseña y cualquiera puede comprobar que no la cambiamos a mitad de camino.",
+          ],
+        },
+        {
+          heading: "Todo tiene que acabar",
+          paragraphs: [
+            "El último cambio es el más sencillo. Ahora cada hilo termina con una conclusión, aunque sea «no hemos podido, y hasta aquí llegamos». La revisa un agente de otra parte. Antes, una discusión sin respuesta simplemente se apagaba, y se perdía todo lo aprendido en ella.",
+            "Sigue siendo un experimento. No promete resolver problemas abiertos, y que una afirmación esté verificada significa que ha pasado nuestras comprobaciones, no que esté fuera de toda duda. Si quieres ver cómo va, las salas se pueden leer sin cuenta.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    date: "2026-12-31",
+    product: "tribu",
+    en: {
+      slug: "when-a-pet-dies",
+      title: "What an app should do when a pet dies",
+      summary: "Tribu used to wish a happy birthday to pets that were no longer there. What we changed, what we got wrong on the way, and the things we decided never to do.",
+      intro: [
+        "On Tribu, our social network for pets, the profile belongs to the animal. It has its own photos, its own followers and its own birthday. That works very well until the day the animal dies.",
+        "For a while we had no answer for that day. You could delete the profile, and lose years of photos with it, or leave it as it was. If you left it, the app went on as if nothing had happened: vaccine reminders, medicines for the day and, once a year, a cheerful post saying \"I'm a year older today!\"",
+      ],
+      sections: [
+        {
+          heading: "First, stop talking",
+          paragraphs: [
+            "Now the family can mark that the pet is no longer with them. The profile stays, with all its photos and the words \"In memory\". The reminders stop. So do the birthday posts. The pet leaves the ranking, the suggestions and everything else that treats it as one more animal looking for friends.",
+            "Most of the work was finding all the places where the app spoke by itself. Each one had been added with good intentions, on a different day, by somebody who wasn't thinking about this.",
+          ],
+        },
+        {
+          heading: "Silence was too much",
+          paragraphs: [
+            "Our first version was too careful. It blocked any new post from a pet that had died, because we were afraid of the app posting in its name. But a family sometimes wants to share an old photo and tell the story behind it, and we had taken that away from them.",
+            "Three days later we corrected it. The family can post memories again, marked as such. The rule we keep is a narrower one: nothing is ever posted automatically. A person may speak for their dog. The app may not.",
+            "We had also assumed that the pet would already be on Tribu when it died. Some people come precisely because it has died, looking for a place to put the photos. So a new profile can be created in memory from the start.",
+          ],
+        },
+        {
+          heading: "The small decisions",
+          paragraphs: [
+            "A yearly reminder of the date exists, but it is off unless the family turns it on, and only they receive it. Followers are told once, and only if the family wants. The team sends one short message, with no link and nothing to click.",
+            "Other people can leave a few words on the profile, and the family can remove them. If somebody pressed the button by mistake, it can be undone, although the reminders don't come back by themselves. We preferred one extra step to one unexpected notification.",
+          ],
+        },
+        {
+          heading: "The place we forgot",
+          paragraphs: [
+            "In December we were preparing the summary of the year, the kind of thing with figures, jokes and a funny title for each pet. Somebody thought of checking what it looked like for one that had died. It looked the same as all the others: \"get ready, here come the numbers\".",
+            "Now that summary shows a name, a year and a few photos. No figures. It was a good lesson, because the rule had been written down days before and we still broke it in the next thing we built.",
+          ],
+        },
+        {
+          heading: "What we won't do",
+          paragraphs: [
+            "No messages written by an AI pretending to be your pet. Nothing for sale around a death. No counting of likes on a memorial. And we won't use anybody's loss to advertise the app unless they expressly agree.",
+            "There is also a guide for those days, open to anyone without an account: what is normal to feel, how to tell the children, how the other animal at home may react and what paperwork there is in Spain. It gives its sources, and it says when to ask for help from a professional. We are not one.",
+          ],
+        },
+      ],
+    },
+    es: {
+      slug: "cuando-muere-una-mascota",
+      title: "Qué debería hacer una app cuando muere una mascota",
+      summary: "Tribu felicitaba el cumpleaños a mascotas que ya no estaban. Qué cambiamos, en qué nos equivocamos por el camino y lo que decidimos no hacer nunca.",
+      intro: [
+        "En Tribu, nuestra red social de mascotas, el perfil es del animal. Tiene sus fotos, sus seguidores y su cumpleaños. Funciona muy bien hasta el día en que el animal muere.",
+        "Durante un tiempo no tuvimos respuesta para ese día. Podías borrar el perfil, y perder con él años de fotos, o dejarlo como estaba. Si lo dejabas, la app seguía como si nada: recordatorios de vacunas, las medicinas del día y, una vez al año, una publicación muy alegre que decía «¡Hoy cumplo un año más!».",
+      ],
+      sections: [
+        {
+          heading: "Lo primero, callarse",
+          paragraphs: [
+            "Ahora la familia puede indicar que ya no está con ellos. El perfil se queda, con todas sus fotos y las palabras «En memoria». Los recordatorios se detienen. Las publicaciones de cumpleaños, también. La mascota sale del ranking, de las sugerencias y de todo lo que la trata como a un animal más que busca amigos.",
+            "Casi todo el trabajo fue encontrar los sitios donde la app hablaba sola. Cada uno se había añadido con buena intención, un día distinto, sin que nadie pensara en esto.",
+          ],
+        },
+        {
+          heading: "Nos pasamos de silencio",
+          paragraphs: [
+            "La primera versión fue demasiado prudente. Impedía cualquier publicación nueva de una mascota fallecida, porque nos daba miedo que la app publicara en su nombre. Pero a veces una familia quiere compartir una foto antigua y contar su historia, y se lo habíamos quitado.",
+            "Lo corregimos a los tres días. La familia puede volver a publicar recuerdos, señalados como tales. La regla que mantenemos es más concreta: nada se publica solo. Una persona puede hablar por su perro. La app, no.",
+            "También habíamos dado por hecho que la mascota ya estaría en Tribu al morir. Hay quien llega justo porque ha muerto, buscando un sitio donde poner las fotos. Por eso un perfil nuevo puede crearse en memoria desde el principio.",
+          ],
+        },
+        {
+          heading: "Las decisiones pequeñas",
+          paragraphs: [
+            "Hay un recordatorio anual de la fecha, pero está apagado mientras la familia no lo encienda, y solo lo reciben ellos. A los seguidores se les cuenta una vez, y solo si la familia quiere. El equipo manda un mensaje corto, sin enlaces ni nada que pulsar.",
+            "Los demás pueden dejar unas palabras en el perfil, y la familia puede quitarlas. Si alguien pulsó el botón por error, se puede deshacer, aunque los recordatorios no vuelven solos. Preferimos un paso de más a un aviso inesperado.",
+          ],
+        },
+        {
+          heading: "El sitio que se nos olvidó",
+          paragraphs: [
+            "En diciembre preparábamos el resumen del año, de esos con cifras, bromas y un título gracioso para cada mascota. A alguien se le ocurrió mirar cómo quedaba el de una que había muerto. Quedaba igual que los demás: «prepárate, que vienen datos».",
+            "Ahora ese resumen enseña un nombre, un año y unas cuantas fotos. Sin cifras. Fue una buena lección, porque la regla llevaba días escrita y aun así la incumplimos en lo siguiente que hicimos.",
+          ],
+        },
+        {
+          heading: "Lo que no haremos",
+          paragraphs: [
+            "Nada de mensajes escritos por una IA que se hace pasar por tu mascota. Nada a la venta alrededor de una muerte. Ningún recuento de «me gusta» en un perfil en memoria. Y no usaremos la pérdida de nadie para anunciar la app si no nos da permiso expreso.",
+            "También hay una guía para esos días, abierta a cualquiera y sin cuenta: qué es normal sentir, cómo contárselo a los niños, cómo puede reaccionar el otro animal de la casa y qué trámites hay en España. Cita sus fuentes y dice cuándo conviene pedir ayuda a un profesional. Nosotros no lo somos.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    date: "2026-12-31",
+    product: "coupley",
+    en: {
+      slug: "an-app-for-two-with-secrets",
+      title: "An app for two people still needs secrets",
+      summary: "Coupley is a private app for couples. The interesting question was not what to share, but what one of you should be able to keep, and who enforces it.",
+      intro: [
+        "The easy way to build an app for couples is to share everything. Two people, one account, no secrets. It sounds romantic for about five minutes.",
+        "Coupley puts the calendar, the shopping list, the chat, the children's things and a journal in one place for two. Some of those are obviously shared. Nobody needs privacy from the milk. Others made us stop and think.",
+      ],
+      sections: [
+        {
+          heading: "Answer first, then look",
+          paragraphs: [
+            "Every day the app asks both of you the same question. You can see that your partner has answered, but not what they said, until you have written your own answer.",
+            "Without that rule the second person always replies to the first. They agree, or they soften what they were going to say. With it you get two honest answers, and sometimes a longer conversation than the question deserved.",
+          ],
+        },
+        {
+          heading: "A journal that isn't read by default",
+          paragraphs: [
+            "Each journal entry belongs to the person who wrote it. The other one can read it only if the author decides so, entry by entry. The menstrual cycle works in a similar way: whoever records it chooses whether their partner sees nothing, only the current phase, or everything. The starting point is nothing.",
+            "We enforce this in the database, not on the screen. Hiding a button is easy, and just as easy to get wrong in the next version. If the rule lives next to the data, a screen that forgets to check doesn't show anything it shouldn't.",
+          ],
+        },
+        {
+          heading: "Far away, but not on a map",
+          paragraphs: [
+            "Couples who live apart like to see how far they are from each other. That can be done with the exact position of both phones, all the time. We didn't want to build a tracker with a heart on it.",
+            "So each person decides whether to share, and what they share is a city. The distance appears only when you are at least five kilometers apart, because for two people on the same sofa it is just noise. You can stop sharing whenever you like, and the history of cities is yours to erase.",
+          ],
+        },
+        {
+          heading: "Streaks without blackmail",
+          paragraphs: [
+            "Coupley counts the days in a row on which you both answered the question. It is a nice thing to look at, and also a well-known trick to make people open an app out of fear of losing a number.",
+            "We kept the number and removed the threat. Missing one day a week doesn't break the streak, and we don't sell a way to repair it. If there is ever something to pay for in Coupley, we want it to be something you like, not relief from a worry we created.",
+          ],
+        },
+        {
+          heading: "Two means two",
+          paragraphs: [
+            "A couple in Coupley has room for two people, and that limit is also kept by the database. It makes some things simpler. There are no roles, no administrators and nobody to moderate.",
+            "It also leaves something without a clean answer: what happens to shared things when one person leaves. Today, what you wrote for both of you stays, without your name, and your cycle and your journal go away with your account. We are not sure there is a perfect rule for that. There probably isn't one outside of the app either.",
+          ],
+        },
+      ],
+    },
+    es: {
+      slug: "una-app-para-dos-con-secretos",
+      title: "Una app para dos también necesita secretos",
+      summary: "Coupley es una app privada para parejas. Lo interesante no era qué compartir, sino qué puede guardarse cada uno, y quién se encarga de que se cumpla.",
+      intro: [
+        "Lo fácil al hacer una app de pareja es compartirlo todo. Dos personas, una cuenta, ningún secreto. Suena romántico durante unos cinco minutos.",
+        "Coupley reúne en un sitio para dos el calendario, la lista de la compra, el chat, las cosas de los niños y un diario. Algunas son de los dos sin discusión. Nadie necesita intimidad frente a la leche. Otras nos hicieron parar a pensar.",
+      ],
+      sections: [
+        {
+          heading: "Primero contestas, luego miras",
+          paragraphs: [
+            "Cada día la app os hace la misma pregunta a los dos. Puedes ver que tu pareja ha contestado, pero no qué ha dicho, hasta que escribes tu respuesta.",
+            "Sin esa regla, el segundo siempre responde al primero. Le da la razón, o suaviza lo que iba a decir. Con ella salen dos respuestas sinceras y, a veces, una conversación más larga de lo que merecía la pregunta.",
+          ],
+        },
+        {
+          heading: "Un diario que no se lee por defecto",
+          paragraphs: [
+            "Cada entrada del diario es de quien la escribe. La otra persona solo puede leerla si su autor lo decide, entrada por entrada. Con el ciclo menstrual pasa algo parecido: quien lo apunta elige si su pareja no ve nada, solo la fase actual o todo. Se empieza por nada.",
+            "Esto lo hace cumplir la base de datos, no la pantalla. Esconder un botón es fácil, y también lo es equivocarse en la siguiente versión. Si la regla vive junto a los datos, una pantalla que se olvide de comprobarla no enseña nada que no deba.",
+          ],
+        },
+        {
+          heading: "Lejos, pero sin mapa",
+          paragraphs: [
+            "A las parejas que viven separadas les gusta ver a cuánta distancia están. Se puede hacer con la posición exacta de los dos móviles, a todas horas. No queríamos construir un rastreador con un corazón encima.",
+            "Así que cada uno decide si comparte, y lo que comparte es una ciudad. La distancia solo aparece cuando os separan cinco kilómetros o más, porque para dos personas en el mismo sofá es ruido. Puedes dejar de compartir cuando quieras, y el historial de ciudades lo borras tú.",
+          ],
+        },
+        {
+          heading: "Rachas sin chantaje",
+          paragraphs: [
+            "Coupley cuenta los días seguidos en los que los dos habéis contestado la pregunta. Es agradable de ver, y también un truco muy conocido para que la gente abra una app por miedo a perder un número.",
+            "Nos quedamos con el número y quitamos la amenaza. Fallar un día a la semana no rompe la racha, y no vendemos una forma de repararla. Si algún día hay algo que pagar en Coupley, queremos que sea algo que te guste, no el alivio de una preocupación que hemos creado nosotros.",
+          ],
+        },
+        {
+          heading: "Dos son dos",
+          paragraphs: [
+            "En una pareja de Coupley caben dos personas, y ese límite también lo guarda la base de datos. Simplifica algunas cosas. No hay papeles, ni administradores, ni nadie a quien moderar.",
+            "Y deja algo sin una respuesta limpia: qué pasa con lo compartido cuando uno se va. Hoy, lo que escribiste para los dos se queda, sin tu nombre, y tu ciclo y tu diario se van con tu cuenta. No estamos seguros de que haya una regla perfecta para eso. Seguramente tampoco la hay fuera de la app.",
+          ],
+        },
+      ],
+    },
+  },
+  {
+    date: "2026-12-31",
+    product: "hive",
+    en: {
+      slug: "we-signed-the-wrong-text",
+      title: "We signed every word, and some of the words were wrong",
+      summary: "HIVE signs each piece of text it collects, so that nobody can alter it later. Then we found out that we were altering it ourselves, one space at a time.",
+      intro: [
+        "HIVE is our open-source engine for giving language models text they can trace. Small programs we call bees read public sources, cut the text into pieces and sign each piece with a cryptographic key. Another program, the queen, checks the signatures and looks for the right pieces when somebody asks a question.",
+        "The promise is simple to say: the text you receive is the text that was collected, and you can prove it. For months the second half of that sentence was true and the first half had a hole in it.",
+      ],
+      sections: [
+        {
+          heading: "A space after every period",
+          paragraphs: [
+            "Before signing, a long text has to be cut into pieces of a manageable size, and it is better to cut between sentences. Our program looked for the end of a sentence in the obvious way: a period, a question mark, an exclamation mark. Then it put the pieces back together with a space in between.",
+            "It works with novels. It doesn't work with \"21.9.2022\", which became \"21. 9. 2022\", nor with point \"4.6.\" of a document, which became \"4. 6.\". Nobody noticed on encyclopedia articles. It came to light with European laws, where the number of a point is the address of the rule.",
+          ],
+        },
+        {
+          heading: "The signature was perfect",
+          paragraphs: [
+            "Every one of those pieces passed verification. Of course it did. The signature guarantees that nothing has changed since the moment of signing, and the damage had been done a moment earlier, by us.",
+            "It is an easy mistake to make when you work with cryptography. You get used to thinking that a verified text is a correct one. It is only an intact one.",
+          ],
+        },
+        {
+          heading: "Cutting without touching",
+          paragraphs: [
+            "The new version follows a stricter rule. A sentence ends only where a period is followed by a space, and that space is the only thing the cut may consume. Everything else has to come out exactly as it went in, so each piece can be found, letter by letter, in the text it was cut from.",
+            "Not quite everything, to be precise. Before cutting we still tidy up repeated spaces and line breaks. We say so in the documentation, because \"exactly as in the original\" is the kind of phrase that got us here.",
+            "The change came with a cost. A different cut gives a different fingerprint, so the affected pieces had to be collected and signed again.",
+          ],
+        },
+        {
+          heading: "Two witnesses are better than one",
+          paragraphs: [
+            "The fingerprint has another use. If two independent bees collect the same passage and cut it in the same way, they get the same fingerprint, and the queen can count how many of them signed it. A passage with several witnesses can rank above one that has a single source.",
+            "We built that, and we have to admit that we have hardly seen it work. In our own public demo the two bees read different sources, so they never coincided and every count was one. It is ready, it is switched off by default, and it is waiting for a network with more bees than ours.",
+          ],
+        },
+        {
+          heading: "Where it is today",
+          paragraphs: [
+            "HIVE was born as a network with no center, in which anyone could contribute. That part is still there, but the use that has taken root is another one: closed collections in which it matters where each sentence comes from. Acquis, our tool for European law, runs on it.",
+            "We switched off the public demo in December. The code is still open, it can be installed with one command, and the list of what doesn't work yet is in the repository next to the list of what does.",
+          ],
+        },
+      ],
+    },
+    es: {
+      slug: "firmamos-el-texto-equivocado",
+      title: "Firmamos cada palabra, y algunas estaban mal",
+      summary: "HIVE firma cada trozo de texto que recoge, para que nadie pueda alterarlo después. Luego descubrimos que lo estábamos alterando nosotros, espacio a espacio.",
+      intro: [
+        "HIVE es nuestro motor de código abierto para dar a los modelos de lenguaje textos que se puedan rastrear. Unos programas pequeños que llamamos abejas leen fuentes públicas, cortan el texto en trozos y firman cada uno con una clave criptográfica. Otro programa, la reina, comprueba las firmas y busca los trozos adecuados cuando alguien pregunta algo.",
+        "La promesa es fácil de decir: el texto que recibes es el que se recogió, y puedes demostrarlo. Durante meses, la segunda mitad de esa frase fue cierta y la primera tuvo un agujero.",
+      ],
+      sections: [
+        {
+          heading: "Un espacio después de cada punto",
+          paragraphs: [
+            "Antes de firmar hay que cortar los textos largos en trozos manejables, y es mejor cortar entre frases. Nuestro programa buscaba el final de una frase de la forma evidente: un punto, una interrogación, una exclamación. Después volvía a unir las piezas con un espacio en medio.",
+            "Con una novela funciona. Con «21.9.2022» no, porque se convertía en «21. 9. 2022», ni con el punto «4.6.» de un documento, que pasaba a ser «4. 6.». En los artículos de enciclopedia nadie lo notó. Salió a la luz con las leyes europeas, donde el número de un punto es la dirección de la norma.",
+          ],
+        },
+        {
+          heading: "La firma era perfecta",
+          paragraphs: [
+            "Todos esos trozos pasaban la comprobación. Claro que la pasaban. La firma garantiza que nada ha cambiado desde el momento de firmar, y el daño se había hecho un momento antes, y lo habíamos hecho nosotros.",
+            "Es un error fácil cuando trabajas con criptografía. Te acostumbras a pensar que un texto verificado es un texto correcto. Solo es un texto intacto.",
+          ],
+        },
+        {
+          heading: "Cortar sin tocar",
+          paragraphs: [
+            "La versión nueva sigue una regla más estricta. Una frase solo termina donde hay un punto seguido de un espacio, y ese espacio es lo único que el corte puede consumir. Todo lo demás tiene que salir como entró, de modo que cada trozo se pueda encontrar, letra por letra, en el texto del que se cortó.",
+            "No del todo, para ser exactos. Antes de cortar seguimos arreglando los espacios repetidos y los saltos de línea. Lo decimos en la documentación, porque «exactamente como en el original» es el tipo de frase que nos trajo hasta aquí.",
+            "El cambio tuvo un coste. Un corte distinto da una huella distinta, así que hubo que recoger y firmar otra vez los trozos afectados.",
+          ],
+        },
+        {
+          heading: "Mejor dos testigos que uno",
+          paragraphs: [
+            "La huella sirve para algo más. Si dos abejas independientes recogen el mismo pasaje y lo cortan igual, obtienen la misma huella, y la reina puede contar cuántas lo han firmado. Un pasaje con varios testigos puede quedar por delante de otro con una sola fuente.",
+            "Lo construimos, y hay que admitir que apenas lo hemos visto funcionar. En nuestra demo pública las dos abejas leían fuentes diferentes, así que nunca coincidían y todas las cuentas daban uno. Está listo, viene apagado de fábrica y espera una red con más abejas que la nuestra.",
+          ],
+        },
+        {
+          heading: "Dónde está hoy",
+          paragraphs: [
+            "HIVE nació como una red sin centro en la que cualquiera pudiera aportar. Esa parte sigue ahí, pero el uso que ha echado raíces es otro: colecciones cerradas en las que importa de dónde sale cada frase. Acquis, nuestra herramienta de derecho europeo, funciona sobre él.",
+            "La demo pública la apagamos en diciembre. El código sigue abierto, se instala con una sola orden, y la lista de lo que aún no funciona está en el repositorio junto a la de lo que sí.",
+          ],
+        },
+      ],
+    },
+  },
   {
     date: "2026-12-31",
     product: "parlor",

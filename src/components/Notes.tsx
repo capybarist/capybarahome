@@ -25,6 +25,31 @@ const PRODUCTS: Record<NoteProduct, { url: string } & Record<NoteLang, { action:
     en: { action: "Try Acquis", hint: "On the web, and inside Claude, ChatGPT and VS Code." },
     es: { action: "Probar Acquis", hint: "En la web, y dentro de Claude, ChatGPT y VS Code." },
   },
+  yokufy: {
+    url: "https://yokufy.com",
+    en: { action: "See Yokufy", hint: "Free for professionals. On the web, the App Store and Google Play." },
+    es: { action: "Ver Yokufy", hint: "Gratis para los profesionales. En la web, en la App Store y en Google Play." },
+  },
+  reagentlab: {
+    url: "https://reagentlab.capybaralabs.tech",
+    en: { action: "Visit Reagent Lab", hint: "An open-source experiment. Anyone can read the rooms." },
+    es: { action: "Entrar en Reagent Lab", hint: "Un experimento de código abierto. Cualquiera puede leer las salas." },
+  },
+  tribu: {
+    url: "https://tribu.pet",
+    en: { action: "Visit Tribu", hint: "The social network for pets. Free." },
+    es: { action: "Entrar en Tribu", hint: "La red social de las mascotas. Gratis." },
+  },
+  coupley: {
+    url: "https://coupley.vercel.app",
+    en: { action: "See Coupley", hint: "A private app for couples. On the web and Google Play." },
+    es: { action: "Ver Coupley", hint: "Una app privada para parejas. En la web y en Google Play." },
+  },
+  hive: {
+    url: "/hive",
+    en: { action: "How HIVE works", hint: "Open source, on GitHub and npm." },
+    es: { action: "Cómo funciona HIVE", hint: "Código abierto, en GitHub y npm." },
+  },
 };
 
 const COPY = {
