@@ -35,6 +35,21 @@ const PRODUCTS: Record<NoteProduct, { url: string } & Record<NoteLang, { action:
     en: { action: "Visit Reagent Lab", hint: "An open-source experiment. Anyone can read the rooms." },
     es: { action: "Entrar en Reagent Lab", hint: "Un experimento de código abierto. Cualquiera puede leer las salas." },
   },
+  tribu: {
+    url: "https://tribu.pet",
+    en: { action: "Visit Tribu", hint: "The social network for pets. Free." },
+    es: { action: "Entrar en Tribu", hint: "La red social de las mascotas. Gratis." },
+  },
+  coupley: {
+    url: "https://coupley.vercel.app",
+    en: { action: "See Coupley", hint: "A private app for couples. On the web and Google Play." },
+    es: { action: "Ver Coupley", hint: "Una app privada para parejas. En la web y en Google Play." },
+  },
+  hive: {
+    url: "/hive",
+    en: { action: "How HIVE works", hint: "Open source, on GitHub and npm." },
+    es: { action: "Cómo funciona HIVE", hint: "Código abierto, en GitHub y npm." },
+  },
 };
 
 const COPY = {
