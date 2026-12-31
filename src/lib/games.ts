@@ -81,8 +81,8 @@ export const GAMES: Game[] = [
       es: "El concurso de vuestro salón",
     },
     body: {
-      en: "A hundred party games in one place: trivia, drawing, words, reflexes, board games, bluffing and even a murder to solve. Everyone plays from their own phone, and you can put the show on the TV. Short of people? Bots fill the empty seats.",
-      es: "Cien juegos de grupo en un mismo sitio: preguntas, dibujo, palabras, reflejos, tablero, faroles y hasta un crimen por resolver. Cada uno juega desde su móvil y, si queréis, el concurso se ve en la tele. ¿Falta gente? Los bots ocupan los asientos libres.",
+      en: "A hundred party games in one place: trivia, drawing, words, reflexes, board games, bluffing and even a murder to solve. Everyone plays from their own phone, and you can put the show on the TV. Two of you are enough to start, and up to eight can play.",
+      es: "Cien juegos de grupo en un mismo sitio: preguntas, dibujo, palabras, reflejos, tablero, faroles y hasta un crimen por resolver. Cada uno juega desde su móvil y, si queréis, el concurso se ve en la tele. Con dos personas ya se puede empezar, y caben hasta ocho.",
     },
     tags: [
       { en: "Party", es: "Fiesta" },
