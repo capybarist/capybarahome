@@ -23,13 +23,7 @@ const nextConfig: NextConfig = {
       { source: "/reagentlab", destination: "https://reagentlab.capybaralabs.tech", permanent: true },
       // Coupley's landing here is now the app's own front page. Temporary, because
       // the app may move to its own domain.
-      { source: "/coupley", destination: "https://coupley.vercel.app", permanent: false },
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "coupley.capybaralabs.tech" }],
-        destination: "https://coupley.vercel.app",
-        permanent: false,
-      },
+      { source: "/coupley", destination: "https://coupley.capybaralabs.tech", permanent: false },
       // Paused products: their pages are in the git history, for if they come back.
       { source: "/pixel", destination: "/products", permanent: false },
       { source: "/capy", destination: "/products", permanent: false },

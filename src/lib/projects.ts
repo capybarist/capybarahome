@@ -71,8 +71,8 @@ export const PROJECTS: Project[] = [
   {
     slug: "coupley",
     name: "Coupley",
-    site: "https://coupley.vercel.app",
-    siteLabel: "coupley.vercel.app",
+    site: "https://coupley.capybaralabs.tech",
+    siteLabel: "coupley.capybaralabs.tech",
     status: ["live"],
     swatch: "#d3265d",
     category: { en: "Consumer · Couples app", es: "Consumo · App de pareja" },
