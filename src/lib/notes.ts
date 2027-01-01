@@ -561,7 +561,7 @@ export const NOTES: Note[] = [
           heading: "Four hundred words, in pairs",
           paragraphs: [
             "There are 400 words in twenty categories, each in Spanish and English. They are written two by two, because the Blind variant needs lookalikes: omelette and fried egg, paella and risotto. Finding a pair that is close but not too close takes longer than finding the words.",
-            "Each word also has three clues of its own. Those are for the bots, which fill the empty seats when you are short of people. When a bot is the impostor it has no word either, so it says something that would fit almost anything in the category, like \"tasty\". It is not a great liar. Then again, neither are most of our friends.",
+            "Each word also has three clues of its own. Those are for the bots we test the game with when there are not enough of us. When a bot is the impostor it has no word either, so it says something that would fit almost anything in the category, like \"tasty\". It is not a great liar. Then again, neither are most of our friends.",
           ],
         },
       ],
@@ -601,7 +601,7 @@ export const NOTES: Note[] = [
           heading: "Cuatrocientas palabras, por parejas",
           paragraphs: [
             "Hay 400 palabras en veinte categorías, todas en español y en inglés. Están escritas de dos en dos, porque la variante A ciegas necesita parecidos: tortilla y huevo frito, paella y risotto. Encontrar una pareja cercana, pero no demasiado, cuesta más que encontrar las palabras.",
-            "Cada palabra lleva también tres pistas propias. Son para los bots, que ocupan los asientos libres cuando falta gente. Si a un bot le toca ser el impostor tampoco tiene palabra, así que dice algo que valdría para casi cualquier cosa de la categoría, como «rico». No miente muy bien. La mayoría de nuestros amigos tampoco.",
+            "Cada palabra lleva también tres pistas propias. Son para los bots con los que probamos el juego cuando no somos bastantes. Si a un bot le toca ser el impostor tampoco tiene palabra, así que dice algo que valdría para casi cualquier cosa de la categoría, como «rico». No miente muy bien. La mayoría de nuestros amigos tampoco.",
           ],
         },
       ],
@@ -637,7 +637,7 @@ export const NOTES: Note[] = [
           heading: "Choosing out of a hundred",
           paragraphs: [
             "The other problem of having many games is choosing. Our first lobby showed all of them as a wall of tiles, and it was overwhelming. Now there is one big button that draws a game, and a list with a search box for people who already know what they want.",
-            "The draw is not completely random. It only offers games that suit the number of people in the room, and it leaves two seats free, so a friend who arrives late can still join. Nothing comes up twice until everything else has had its turn. A few games are about knowing each other, so they never come up for somebody playing alone with bots. And the murder mystery is never drawn, because it is long and deserves to be chosen.",
+            "The draw is not completely random. It only offers games that suit the number of people in the room, and it leaves two seats free, so a friend who arrives late can still join. Nothing comes up twice until everything else has had its turn. And the murder mystery is never drawn, because it is long and deserves to be chosen.",
           ],
         },
         {
@@ -675,7 +675,7 @@ export const NOTES: Note[] = [
           heading: "Elegir entre cien",
           paragraphs: [
             "El otro problema de tener muchos juegos es elegir. Nuestra primera sala los enseñaba todos en un muro de casillas, y abrumaba. Ahora hay un botón grande que sortea un juego, y una lista con buscador para quien ya sabe lo que quiere.",
-            "El sorteo no es del todo al azar. Solo ofrece juegos que encajan con la gente que hay en la sala, y deja dos asientos libres para que pueda entrar quien llegue tarde. Nada se repite hasta que ha salido todo lo demás. Algunos juegos van de conocerse, así que nunca le tocan a quien juega a solas con bots. Y el misterio del asesinato no sale nunca, porque es largo y merece que alguien lo elija.",
+            "El sorteo no es del todo al azar. Solo ofrece juegos que encajan con la gente que hay en la sala, y deja dos asientos libres para que pueda entrar quien llegue tarde. Nada se repite hasta que ha salido todo lo demás. Y el misterio del asesinato no sale nunca, porque es largo y merece que alguien lo elija.",
           ],
         },
         {
