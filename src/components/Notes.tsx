@@ -41,7 +41,7 @@ const PRODUCTS: Record<NoteProduct, { url: string } & Record<NoteLang, { action:
     es: { action: "Entrar en Tribu", hint: "La red social de las mascotas. Gratis." },
   },
   coupley: {
-    url: "https://coupley.vercel.app",
+    url: "https://coupley.capybaralabs.tech",
     en: { action: "See Coupley", hint: "A private app for couples. On the web and Google Play." },
     es: { action: "Ver Coupley", hint: "Una app privada para parejas. En la web y en Google Play." },
   },
