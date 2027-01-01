@@ -8,23 +8,21 @@ export interface Game {
   slug: string;
   name: { en: string; es: string };
   status: GameStatus;
-  /** Main colour of the game's card and glow. */
-  color: string;
-  /** Second colour for gradients. */
-  color2: string;
+  /** Flat colour of the game's panel, and the colour of the text on it. */
+  panel: { ground: string; ink: string };
   pitch: { en: string; es: string };
   body: { en: string; es: string };
-  /** Genre / platform chips. */
+  /** Genre and platform, in one line. */
   tags: { en: string; es: string }[];
-  /** Looping, silent trailer per language (mp4 under /public/games/<slug>/). Without one, the card shows an animated placeholder. */
-  video?: { en: string; es: string };
+  /** Looping, silent trailer per language (mp4 under /public/games/<slug>/). */
+  video: { en: string; es: string };
   /** Poster frame for the video (its first frame, so there is no jump when it starts), per language. */
-  poster?: { en: string; es: string };
+  poster: { en: string; es: string };
   /** Web version. It gets the main button, above the stores. */
   play?: string;
-  /** Small print under the play button. */
+  /** What to know before playing in the browser. */
   playNote?: { en: string; es: string };
-  /** When the missing store versions arrive ("In January"). Without it, the store buttons say "soon", or are left out if the game has a web version. */
+  /** When the App Store version arrives ("In January"). Stores without an address are left out. */
   launch?: { en: string; es: string };
   /** App icon (square PNG). */
   icon?: string;
@@ -44,8 +42,7 @@ export const GAMES: Game[] = [
     slug: "grumbo",
     name: { en: "Don't Wake Grumbo", es: "No despiertes a Grumbo" },
     status: "live",
-    color: "#4fd6bd",
-    color2: "#ff6b35",
+    panel: { ground: "#4fd6bd", ink: "#1d1442" },
     pitch: {
       en: "Do the dare. Don't make a sound.",
       es: "Haz el reto. No hagas ni un ruido.",
@@ -74,8 +71,7 @@ export const GAMES: Game[] = [
     slug: "parlor",
     name: { en: "Parlor", es: "Parlor" },
     status: "live",
-    color: "#ffc928",
-    color2: "#ff4b3e",
+    panel: { ground: "#ffc928", ink: "#1d1442" },
     pitch: {
       en: "The game show in your living room",
       es: "El concurso de vuestro salón",
@@ -103,8 +99,7 @@ export const GAMES: Game[] = [
     slug: "lumen-rise",
     name: { en: "Lumen Rise", es: "Lumen Rise" },
     status: "live",
-    color: "#3ee8f2",
-    color2: "#ffc94d",
+    panel: { ground: "#0b3558", ink: "#fff7e8" },
     pitch: {
       en: "Match, ignite and launch light to the surface",
       es: "Alinea, enciende y lanza la luz hacia la superficie",
